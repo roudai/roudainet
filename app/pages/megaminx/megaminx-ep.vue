@@ -24,7 +24,7 @@ const lang = useLang()
       <h4>時計回り（コーナー干渉あり）</h4>
       <MegaminxView image="megacase5" :algorithm="megacase[5]" :diagram="diagrams['megacase5']" />
       <h4>反時計回り（コーナー干渉あり）</h4>
-      <MegaminxView image="megacase6" :algorithm="megacase[5]" :diagram="diagrams['megacase6']" />
+      <MegaminxView image="megacase6" :algorithm="megacase[6]" :diagram="diagrams['megacase6']" />
       <h4>時計回り（コーナー干渉なし）</h4>
       <MegaminxView image="megacase7" :algorithm="megacase[7]" :diagram="diagrams['megacase7']" />
       <h4>反時計回り（コーナー干渉なし）</h4>
@@ -54,7 +54,7 @@ const lang = useLang()
       <h4>Clockwise (affects corners)</h4>
       <MegaminxView image="megacase5" :algorithm="megacase[5]" :diagram="diagrams['megacase5']" />
       <h4>Counterclockwise (affects corners)</h4>
-      <MegaminxView image="megacase6" :algorithm="megacase[5]" :diagram="diagrams['megacase6']" />
+      <MegaminxView image="megacase6" :algorithm="megacase[6]" :diagram="diagrams['megacase6']" />
       <h4>Clockwise (corners unaffected)</h4>
       <MegaminxView image="megacase7" :algorithm="megacase[7]" :diagram="diagrams['megacase7']" />
       <h4>Counterclockwise (corners unaffected)</h4>

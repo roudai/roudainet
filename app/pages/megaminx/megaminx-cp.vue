@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useLang } from '~/i18n/lang'
 // 移植元: legacy/pages/megaminx/megaminx-cp.vue
-import { megacase, megacase_view, diagrams } from '~/data/megaminx/cp'
+import { megacase, diagrams } from '~/data/megaminx/cp'
 
 const lang = useLang()
 </script>
@@ -22,7 +22,7 @@ const lang = useLang()
 
       <h3>2点-2点交換</h3>
       <h4>平行交換(1)</h4>
-      <MegaminxView image="megacase5" :algorithm="megacase_view[5]" :diagram="diagrams['megacase5']" />
+      <MegaminxView image="megacase5" :algorithm="megacase[5]" :diagram="diagrams['megacase5']" />
       <h4>平行交換(2)</h4>
       <MegaminxView image="megacase6" :algorithm="megacase[6]" :diagram="diagrams['megacase6']" />
       <h4>交差交換</h4>
@@ -42,9 +42,9 @@ const lang = useLang()
       <MegaminxView image="megacase13" :algorithm="megacase[13]" :diagram="diagrams['megacase13']" />
       <h4>2つ隣のコーナーに一周移動</h4>
       <h5>時計回り</h5>
-      <MegaminxView image="megacase14" :algorithm="megacase_view[14]" :diagram="diagrams['megacase14']" />
+      <MegaminxView image="megacase14" :algorithm="megacase[14]" :diagram="diagrams['megacase14']" />
       <h5>反時計回り</h5>
-      <MegaminxView image="megacase15" :algorithm="megacase_view[15]" :diagram="diagrams['megacase15']" />
+      <MegaminxView image="megacase15" :algorithm="megacase[15]" :diagram="diagrams['megacase15']" />
     </template>
     <template v-else>
       <h2>Megaminx CP</h2>
@@ -60,7 +60,7 @@ const lang = useLang()
 
       <h3>Double swaps (2-2)</h3>
       <h4>Parallel swap (1)</h4>
-      <MegaminxView image="megacase5" :algorithm="megacase_view[5]" :diagram="diagrams['megacase5']" />
+      <MegaminxView image="megacase5" :algorithm="megacase[5]" :diagram="diagrams['megacase5']" />
       <h4>Parallel swap (2)</h4>
       <MegaminxView image="megacase6" :algorithm="megacase[6]" :diagram="diagrams['megacase6']" />
       <h4>Crossed swap</h4>
@@ -80,9 +80,9 @@ const lang = useLang()
       <MegaminxView image="megacase13" :algorithm="megacase[13]" :diagram="diagrams['megacase13']" />
       <h4>Every corner moves two corners over</h4>
       <h5>Clockwise</h5>
-      <MegaminxView image="megacase14" :algorithm="megacase_view[14]" :diagram="diagrams['megacase14']" />
+      <MegaminxView image="megacase14" :algorithm="megacase[14]" :diagram="diagrams['megacase14']" />
       <h5>Counterclockwise</h5>
-      <MegaminxView image="megacase15" :algorithm="megacase_view[15]" :diagram="diagrams['megacase15']" />
+      <MegaminxView image="megacase15" :algorithm="megacase[15]" :diagram="diagrams['megacase15']" />
     </template>
   </div>
 </template>

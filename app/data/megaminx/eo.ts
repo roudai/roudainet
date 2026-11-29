@@ -5,12 +5,12 @@ import type { MegaminxDiagram } from './types'
 export const megacase: Record<string, string[]> = {
   '1': ["R' U' F' U F R"],
   '2': ["F R U R' U' F'"],
-  '3': ["R BR BL U BL' U BR' U2' R'"],
+  '3': ["F R U2 R2' F R F' U2' F'"],
 }
 
 /** 図の指定。キーは描画先の id */
 export const diagrams: Record<string, MegaminxDiagram> = {
   megacase1: { case: "R' U' F' U F R", oll: true },
   megacase2: { case: "F R U R' U' F'", oll: true },
-  megacase3: { case: "R BR BL U BL' U BR' U2' R'", oll: true },
+  megacase3: { case: "F R U2 R2' F R F' U2' F'", oll: true },
 }
