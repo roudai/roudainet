@@ -14,7 +14,7 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint . && prettier --check .",
     "typecheck": "nuxt typecheck",
-    "verify": "node scripts/verify-output.mjs",
+    "verify": "node scripts/verify-output.mjs && node scripts/verify-i18n.mjs",
     "verify:parity": "node scripts/verify-parity.mjs"
   },
   "dependencies": {

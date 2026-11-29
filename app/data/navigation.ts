@@ -1,13 +1,19 @@
+/** 表示名(日本語と英語。007) */
+export interface NavLabel {
+  ja: string
+  en: string
+}
+
 export interface NavItem {
   /** 表示名 */
-  label: string
-  /** サイト内のパス(`/` で始まる)か、外部の URL(`https://` で始まる) */
+  label: NavLabel
+  /** サイト内の日本語のパス(`/` で始まる。英語のページでは /en を付ける)か、外部の URL(`https://` で始まる) */
   to: string
 }
 
 export interface NavGroup {
   /** カテゴリ名 */
-  label: string
+  label: NavLabel
   /** ドロップダウンに並ぶ項目。順序に意味がある */
   items: NavItem[]
 }
@@ -18,74 +24,86 @@ export interface NavGroup {
  */
 export const navigation: NavGroup[] = [
   {
-    label: 'F2L',
+    label: { ja: 'F2L', en: 'F2L' },
     items: [
-      { label: 'F2L手順', to: '/f2l/f2l' },
-      { label: '発展形F2L', to: '/f2l/f2l-advanced' },
-      { label: 'Winter Variation', to: '/f2l/winter-variation' },
+      { label: { ja: 'F2L手順', en: 'F2L Algorithms' }, to: '/f2l/f2l' },
+      { label: { ja: '発展形F2L', en: 'Advanced F2L' }, to: '/f2l/f2l-advanced' },
+      { label: { ja: 'Winter Variation', en: 'Winter Variation' }, to: '/f2l/winter-variation' },
     ],
   },
   {
-    label: 'OLL',
+    label: { ja: 'OLL', en: 'OLL' },
     items: [
-      { label: 'OLL手順', to: '/oll/oll' },
-      { label: 'COLL', to: '/oll/coll' },
+      { label: { ja: 'OLL手順', en: 'OLL Algorithms' }, to: '/oll/oll' },
+      { label: { ja: 'COLL', en: 'COLL' }, to: '/oll/coll' },
     ],
   },
   {
-    label: 'PLL',
+    label: { ja: 'PLL', en: 'PLL' },
     items: [
-      { label: 'PLL一覧', to: '/pll/pll-view' },
-      { label: 'PLLの確率', to: '/pll/pll-chances' },
-      { label: 'PLL手順', to: '/pll/pll' },
-      { label: '2側面判断', to: '/pll/two-sided-pll' },
+      { label: { ja: 'PLL一覧', en: 'PLL Overview' }, to: '/pll/pll-view' },
+      { label: { ja: 'PLLの確率', en: 'PLL Probabilities' }, to: '/pll/pll-chances' },
+      { label: { ja: 'PLL手順', en: 'PLL Algorithms' }, to: '/pll/pll' },
+      { label: { ja: '2側面判断', en: 'Two-Sided PLL Recognition' }, to: '/pll/two-sided-pll' },
     ],
   },
   {
-    label: 'BLD',
+    label: { ja: 'BLD', en: 'BLD' },
     items: [
-      { label: 'ルービックキューブを目隠しで揃えるには', to: '/bld/bld-introduction' },
-      { label: 'ルービックキューブ目隠しの解法', to: '/bld/bld-method' },
-      { label: 'Old Pochmann method(corner)', to: '/bld/old-pochmann-corner' },
+      {
+        label: { ja: 'ルービックキューブを目隠しで揃えるには', en: 'How to Solve the Cube Blindfolded' },
+        to: '/bld/bld-introduction',
+      },
+      { label: { ja: 'ルービックキューブ目隠しの解法', en: 'Blindfolded Solving Method' }, to: '/bld/bld-method' },
+      {
+        label: { ja: 'Old Pochmann method(corner)', en: 'Old Pochmann method(corner)' },
+        to: '/bld/old-pochmann-corner',
+      },
     ],
   },
   {
-    label: 'Megaminx',
+    label: { ja: 'Megaminx', en: 'Megaminx' },
     items: [
-      { label: 'Megaminx EO', to: '/megaminx/megaminx-eo' },
-      { label: 'Megaminx CO', to: '/megaminx/megaminx-co' },
-      { label: 'Megaminx EP', to: '/megaminx/megaminx-ep' },
-      { label: 'Megaminx CP', to: '/megaminx/megaminx-cp' },
+      { label: { ja: 'Megaminx EO', en: 'Megaminx EO' }, to: '/megaminx/megaminx-eo' },
+      { label: { ja: 'Megaminx CO', en: 'Megaminx CO' }, to: '/megaminx/megaminx-co' },
+      { label: { ja: 'Megaminx EP', en: 'Megaminx EP' }, to: '/megaminx/megaminx-ep' },
+      { label: { ja: 'Megaminx CP', en: 'Megaminx CP' }, to: '/megaminx/megaminx-cp' },
       // 006 で足した新しいページ(現行サイトには無い)
-      { label: 'Megaminx PLL', to: '/megaminx/megaminx-pll' },
+      { label: { ja: 'Megaminx PLL', en: 'Megaminx PLL' }, to: '/megaminx/megaminx-pll' },
     ],
   },
   {
-    label: 'FMC',
+    label: { ja: 'FMC', en: 'FMC' },
     // 現行の表記は「最小手数競技の紹介」。ページ本文の「最少手数競技」に合わせて直した(原則 IV の例外、contracts/navigation.md に記録)
-    items: [{ label: '最少手数競技の紹介', to: '/fmc/intro-fmc' }],
+    items: [{ label: { ja: '最少手数競技の紹介', en: 'Introduction to Fewest Moves' }, to: '/fmc/intro-fmc' }],
   },
   {
-    label: 'Clock',
-    items: [{ label: 'No-Flip Method', to: '/clock/clock-no-flip' }],
+    label: { ja: 'Clock', en: 'Clock' },
+    items: [{ label: { ja: 'No-Flip Method', en: 'No-Flip Method' }, to: '/clock/clock-no-flip' }],
   },
   {
-    label: 'Other',
+    label: { ja: 'Other', en: 'Other' },
     items: [
-      { label: '各種解法', to: '/other/3x3x3-method' },
-      { label: '知っておいてほしいこと', to: '/other/for-non-cubers' },
-      { label: '続ける意味について', to: '/other/advent-calendar2014' },
-      { label: 'ルービックキューブの世界', to: 'https://competition.roudai.net' },
-      { label: 'ブログ版ろーだいねっと', to: 'https://blog.roudai.net' },
+      { label: { ja: '各種解法', en: '3x3x3 Methods' }, to: '/other/3x3x3-method' },
+      { label: { ja: '知っておいてほしいこと', en: 'For Non-Cubers' }, to: '/other/for-non-cubers' },
+      { label: { ja: '続ける意味について', en: 'Why Keep Cubing' }, to: '/other/advent-calendar2014' },
+      {
+        label: { ja: 'ルービックキューブの世界', en: "The World of Rubik's Cube (Japanese)" },
+        to: 'https://competition.roudai.net',
+      },
+      { label: { ja: 'ブログ版ろーだいねっと', en: 'roudai.net Blog (Japanese)' }, to: 'https://blog.roudai.net' },
     ],
   },
   {
     // 現行の表記は `Tooks`。明らかな誤字のため直した(原則 IV の例外、contracts/navigation.md に記録)
-    label: 'Tools',
+    label: { ja: 'Tools', en: 'Tools' },
     items: [
-      { label: 'VisualCube Editor', to: 'https://visualcube.roudai.net/' },
-      { label: 'Megaminx Image editor', to: 'https://roudai.github.io/MegaminxImageEditor/' },
-      { label: 'PLL Trainer', to: 'https://roudai.github.io/PLLTrainer/' },
+      { label: { ja: 'VisualCube Editor', en: 'VisualCube Editor' }, to: 'https://visualcube.roudai.net/' },
+      {
+        label: { ja: 'Megaminx Image editor', en: 'Megaminx Image editor' },
+        to: 'https://roudai.github.io/MegaminxImageEditor/',
+      },
+      { label: { ja: 'PLL Trainer', en: 'PLL Trainer' }, to: 'https://roudai.github.io/PLLTrainer/' },
     ],
   },
 ]

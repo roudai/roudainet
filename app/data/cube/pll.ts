@@ -102,6 +102,32 @@ export const pll: Record<string, string[]> = {
   ],
 }
 
+/** 手順の前に付けた持ち方などの名前の英語(007) */
+const algLabelsEn: Record<string, string> = {
+  両手: 'Two-handed',
+  片手: 'One-handed',
+  最少: 'Fewest moves',
+  多分割: 'Multi-slice',
+}
+
+/** 手順の 1 行を英語にする(「両手、片手：」→「Two-handed, One-handed: 」、「（9手）」→「 (9 moves)」) */
+const algLineEn = (line: string) =>
+  line
+    .replace(
+      /^([^：]+)：/,
+      (_, labels: string) =>
+        `${labels
+          .split('、')
+          .map((l) => algLabelsEn[l] ?? l)
+          .join(', ')}: `,
+    )
+    .replace(/（(\d+)手）/g, ' ($1 moves)')
+
+/** 英語のページの手順(007)。pll と同じキーで、持ち方の名前と手数だけを英語にしたもの */
+export const pllEn: Record<string, string[]> = Object.fromEntries(
+  Object.entries(pll).map(([key, lines]) => [key, lines.map(algLineEn)]),
+)
+
 export const pllName: Record<string, string> = {
   name1: 'U.a Permutation',
   name2: 'U.b Permutation',

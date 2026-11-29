@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import { jaPathOf, localePath, useLang } from '~/i18n/lang'
+
+// ページの言語と、相互の言語のページ(007。contracts/i18n.md の「ページの情報」)
+const origin = 'https://roudai.net'
+const route = useRoute()
+const lang = useLang()
+// GitHub Pages は末尾の / が無いパスを / 付きへリダイレクトするため、リダイレクトしない形(末尾に /)で書く
+const absolute = (path: string) => `${origin}${path.endsWith('/') ? path : `${path}/`}`
+useHead(() => {
+  const ja = jaPathOf(route.path)
+  return {
+    htmlAttrs: { lang: lang.value },
+    link: [
+      { rel: 'alternate', hreflang: 'ja', href: absolute(ja) },
+      { rel: 'alternate', hreflang: 'en', href: absolute(localePath(ja, 'en')) },
+      { rel: 'alternate', hreflang: 'x-default', href: absolute(ja) },
+    ],
+  }
+})
+</script>
+
 <template>
   <div>
     <div class="tablet:flex">

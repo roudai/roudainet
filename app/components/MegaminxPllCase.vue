@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useT } from '~/i18n/ui'
 import type { PllMark } from '~/data/megaminx/pll-recognition'
 
 /**
@@ -21,6 +22,8 @@ defineProps<{
 function withoutLeadingAuf(alg: string) {
   return alg.replace(/^\(U[0-9]*'?\)\s*/, '')
 }
+
+const t = useT()
 </script>
 
 <template>
@@ -58,7 +61,7 @@ function withoutLeadingAuf(alg: string) {
         <template v-if="recognition.length">
           <p v-for="(paragraph, i) in recognition" :key="i">{{ paragraph }}</p>
         </template>
-        <p v-else class="text-[#7a7a7a]">準備中</p>
+        <p v-else class="text-[#7a7a7a]">{{ t('comingSoon') }}</p>
       </div>
     </div>
   </div>

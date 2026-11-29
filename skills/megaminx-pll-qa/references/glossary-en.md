@@ -44,6 +44,11 @@
 | 絡まない                         | not involved with / not touching                     |
 | 付いている・付いていない         | attached / not attached                              |
 | 挟んで                           | with … in between                                    |
+| 逆手順                           | the inverse (of …)                                   |
+| 開始の向き・開始位置             | starting orientation / starting position             |
+| ペアの分断面                     | the face that splits the pairs                       |
+| 屋根のように上に置く             | put … on top like a roof                             |
+| ペアの色の偽ヘッドライト         | fake headlights in the pair colors                   |
 
 記事の「縦」「横」(L5 など)は、五角形の上での意味を記事が決めていない。直訳(vertical / horizontal)せず、計算で求めた位置(どの面・どのコーナーか)で言い直す。
 

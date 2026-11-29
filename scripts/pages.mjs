@@ -36,3 +36,12 @@ export const migratedPages = [...cubePages, ...puzzlePages, ...otherPages, ...to
 
 /** specs/006-megaminx-pll の新しいページ。本番に無いため、パリティの確認(verify-parity.mjs)の対象にしない */
 export const newPages = ['/megaminx/megaminx-pll']
+
+/** specs/007-site-i18n の英語のページ。日本語の全ページの先頭に /en を付けたもの。本番とのパリティの確認の対象にしない */
+export const enPages = [...migratedPages, ...newPages].map((page) => (page === '/' ? '/en' : `/en${page}`))
+
+/**
+ * 訳の途中の英語のページ(007 の段階の途中だけ使う)。ここにあるページは、verify-i18n.mjs の日本語の残りとリンクの検査から外す。
+ * 段階ごとに訳し終えたページを外し、main に入れる時点で空にする(空でなければ verify-i18n.mjs が失敗する)
+ */
+export const pendingEnPages = []

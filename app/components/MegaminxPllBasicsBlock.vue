@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useT } from '~/i18n/ui'
 import type { MegaminxDiagram } from '~/data/megaminx/types'
 
 /**
@@ -15,6 +16,8 @@ defineProps<{
   /** 段落が空のとき「準備中」と出すか */
   pending: boolean
 }>()
+
+const t = useT()
 </script>
 
 <template>
@@ -30,7 +33,7 @@ defineProps<{
       <template v-if="paragraphs.length">
         <p v-for="(paragraph, k) in paragraphs" :key="k">{{ paragraph }}</p>
       </template>
-      <p v-else-if="pending" class="text-[#7a7a7a]">準備中</p>
+      <p v-else-if="pending" class="text-[#7a7a7a]">{{ t('comingSoon') }}</p>
     </div>
   </div>
 </template>

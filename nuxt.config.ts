@@ -4,6 +4,19 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
   ssr: true,
   modules: ['@nuxt/eslint'],
+  hooks: {
+    // 英語のページ(007)。全ページのルートを、パスの先頭に /en を付けて複製する(部品のファイルは日英で共通)。
+    // 言語は URL の先頭だけで決まる(app/i18n/lang.ts)
+    'pages:extend'(pages) {
+      const english = pages.map((page) => ({
+        ...page,
+        path: page.path === '/' ? '/en' : `/en${page.path}`,
+        name: page.name ? `en-${page.name}` : undefined,
+        children: undefined,
+      }))
+      pages.push(...english)
+    },
+  },
   css: ['~/assets/css/main.css'],
   vite: {
     plugins: [tailwindcss()],

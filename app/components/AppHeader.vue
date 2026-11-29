@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { navigation, repositoryUrl } from '~/data/navigation'
+import { useLang, useLocalePath } from '~/i18n/lang'
+
+const lang = useLang()
+const localePath = useLocalePath()
 
 const isExternal = (to: string) => to.startsWith('https://')
 
@@ -41,7 +45,10 @@ const burgerLine = 'absolute left-[calc(50%-8px)] h-px w-4 bg-current transition
     aria-label="main navigation"
   >
     <div class="ml-1 flex min-h-13 items-stretch desktop:shrink-0">
-      <NuxtLink to="/" class="flex items-center px-3 py-2 text-white hover:bg-[#292929] hover:text-[#f5f5f5]">
+      <NuxtLink
+        :to="localePath('/')"
+        class="flex items-center px-3 py-2 text-white hover:bg-[#292929] hover:text-[#f5f5f5]"
+      >
         roudai.net
       </NuxtLink>
 
@@ -70,31 +77,32 @@ const burgerLine = 'absolute left-[calc(50%-8px)] h-px w-4 bg-current transition
       <div class="mr-auto desktop:flex desktop:items-stretch">
         <div
           v-for="group in navigation"
-          :key="group.label"
+          :key="group.label.ja"
           data-nav-group
           class="group relative desktop:flex desktop:items-stretch"
         >
           <button
             type="button"
-            class="relative block w-full py-2 pr-10 pl-3 text-left text-bulma-text hover:bg-[#fafafa] hover:text-bulma-link after:absolute after:top-1/2 after:right-[1.125em] after:-mt-[0.4375em] after:block after:size-[0.625em] after:-rotate-45 after:rounded-[2px] after:border-[3px] after:border-t-0 after:border-r-0 after:border-bulma-link after:content-[''] desktop:flex desktop:items-center desktop:text-white desktop:after:border-white desktop:hover:bg-[#292929] desktop:hover:text-[#f5f5f5] desktop:group-focus-within:bg-[#292929] desktop:group-focus-within:text-[#f5f5f5] desktop:group-hover:bg-[#292929] desktop:group-hover:text-[#f5f5f5]"
-            @pointerup="onGroupTap($event, group.label)"
+            class="relative block w-full py-2 pr-10 pl-3 text-left text-bulma-text hover:bg-[#fafafa] hover:text-bulma-link after:absolute after:top-1/2 after:right-[1.125em] after:-mt-[0.4375em] after:block after:size-[0.625em] after:-rotate-45 after:rounded-[2px] after:border-[3px] after:border-t-0 after:border-r-0 after:border-bulma-link after:content-[''] desktop:flex desktop:items-center desktop:pr-7 desktop:pl-2 desktop:text-white desktop:after:right-[0.75em] desktop:after:border-white desktop:hover:bg-[#292929] desktop:hover:text-[#f5f5f5] desktop:group-focus-within:bg-[#292929] desktop:group-focus-within:text-[#f5f5f5] desktop:group-hover:bg-[#292929] desktop:group-hover:text-[#f5f5f5]"
+            @pointerup="onGroupTap($event, group.label.ja)"
           >
-            {{ group.label }}
+            {{ group.label[lang] }}
           </button>
           <div
-            :data-open="openGroup === group.label"
+            :data-open="openGroup === group.label.ja"
             class="py-2 text-[0.875rem] desktop:absolute desktop:top-full desktop:left-0 desktop:z-20 desktop:hidden desktop:min-w-full desktop:rounded-b-[6px] desktop:border-t-2 desktop:border-bulma-border desktop:bg-white desktop:pb-2 desktop:shadow-[0_8px_8px_rgba(10,10,10,0.1)] desktop:group-focus-within:block desktop:group-hover:block desktop:data-[open=true]:block"
           >
             <template v-for="item in group.items" :key="item.to">
-              <a v-if="isExternal(item.to)" :href="item.to" :class="itemClass">{{ item.label }}</a>
-              <NuxtLink v-else :to="item.to" :class="itemClass">{{ item.label }}</NuxtLink>
+              <a v-if="isExternal(item.to)" :href="item.to" :class="itemClass">{{ item.label[lang] }}</a>
+              <NuxtLink v-else :to="localePath(item.to)" :class="itemClass">{{ item.label[lang] }}</NuxtLink>
             </template>
           </div>
         </div>
       </div>
 
       <div class="ml-auto desktop:flex desktop:items-stretch">
-        <div class="flex items-center px-3 py-2">
+        <div class="flex items-center gap-3 px-3 py-2">
+          <LangSwitch />
           <!-- 現行の白いアイコンは、モバイルの白いメニュー上では見えないため、モバイルでは文字色にする -->
           <a :href="repositoryUrl" aria-label="GitHub" class="text-bulma-text desktop:text-white">
             <IconGithub fill="currentColor" class="mr-2" />

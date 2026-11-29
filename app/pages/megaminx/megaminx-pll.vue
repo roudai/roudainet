@@ -3,6 +3,10 @@ import { PLL_CASES } from 'megaminx-image/cases'
 import { pllBasics, pllBasicsIntro, type PllExample } from '~/data/megaminx/pll-basics'
 import { pllMarks, pllRecognition, pllStageNotes } from '~/data/megaminx/pll-recognition'
 import { pllGroupNotes, pllStages } from '~/data/megaminx/pll-stages'
+import { pllBasicsEn, pllBasicsIntroEn } from '~/data/megaminx/pll-basics.en'
+import { pllMarkLabelsEn, pllRecognitionEn, pllStageNotesEn } from '~/data/megaminx/pll-recognition.en'
+import { useLang } from '~/i18n/lang'
+import { useT } from '~/i18n/ui'
 
 /**
  * Megaminx PLL の判断基準のページ(006)。
@@ -61,24 +65,39 @@ if (unknownStageNotes.length) {
   fail(`pll-recognition.ts の pllStageNotes に、段階に無い名前があります: ${unknownStageNotes.join(', ')}`)
 }
 
+const lang = useLang()
+const t = useT()
+/** 英語のページか。英語の文は pll-recognition.en.ts と pll-basics.en.ts から引く(007) */
+const en = computed(() => lang.value === 'en')
+
+/** 判断の図。英語のページでは、ラベルだけを英語にする */
+function marksOf(name: string) {
+  const marks = pllMarks[name] ?? []
+  if (!en.value) return marks
+  const labels = pllMarkLabelsEn[name] ?? []
+  return marks.map((mark, i) => ({ ...mark, label: labels[i] || undefined }))
+}
+
 /** タブ。hash は URL のハッシュに使う値(段階の名前の – を - に) */
-const stages = pllStages.map((stage) => {
-  const group = caseByName.get(stage.cases[0]!)!.group
-  const note = pllGroupNotes[group]
-  if (!note) fail(`pll-stages.ts の段階 ${stage.label} のグループ ${group} に、説明がありません`)
-  return {
-    label: stage.label,
-    hash: stage.label.replaceAll('–', '-'),
-    heading: `${stage.label} (${note})`,
-    intro: pllStageNotes[stage.label] ?? '',
-    cases: stage.cases.map((name) => ({
-      name,
-      alg: caseByName.get(name)!.alg,
-      recognition: pllRecognition[name] ?? [],
-      marks: pllMarks[name] ?? [],
-    })),
-  }
-})
+const stages = computed(() =>
+  pllStages.map((stage) => {
+    const group = caseByName.get(stage.cases[0]!)!.group
+    const note = pllGroupNotes[group]
+    if (!note) fail(`pll-stages.ts の段階 ${stage.label} のグループ ${group} に、説明がありません`)
+    return {
+      label: stage.label,
+      hash: stage.label.replaceAll('–', '-'),
+      heading: `${stage.label} (${note})`,
+      intro: (en.value ? pllStageNotesEn : pllStageNotes)[stage.label] ?? '',
+      cases: stage.cases.map((name) => ({
+        name,
+        alg: caseByName.get(name)!.alg,
+        recognition: (en.value ? pllRecognitionEn : pllRecognition)[name] ?? [],
+        marks: marksOf(name),
+      })),
+    }
+  }),
+)
 
 /** 例の図を手順に置き換える。PLL のケース名なら PLL_CASES の手順にする */
 function resolveExamples(examples: PllExample[] | undefined, where: string) {
@@ -99,17 +118,28 @@ function resolveExamples(examples: PllExample[] | undefined, where: string) {
   })
 }
 
-/** 基礎知識の枠の行。例の図は手順に置き換える */
-const basics = pllBasics.map((row) =>
-  row.map((box) => ({
-    title: box.title,
-    wide: box.wide ?? false,
-    paragraphs: box.paragraphs,
-    examples: resolveExamples(box.examples, `枠「${box.title}」`),
-  })),
+/** 基礎知識の枠の行。例の図は手順に置き換える。英語のページでは、見出し・段落・図のラベルを英語にする */
+const basics = computed(() =>
+  pllBasics.map((row, r) =>
+    row.map((box, b) => {
+      const examples = resolveExamples(box.examples, `枠「${box.title}」`)
+      const enBox = en.value ? pllBasicsEn[r]?.[b] : undefined
+      return {
+        title: enBox?.title ?? box.title,
+        wide: box.wide ?? false,
+        paragraphs: enBox?.paragraphs ?? box.paragraphs,
+        examples: enBox ? examples.map((ex, i) => ({ ...ex, label: enBox.examples?.[i]?.label })) : examples,
+      }
+    }),
+  ),
 )
 
-const tabs = [{ label: '基礎知識', hash: 'basics' }, ...stages.map(({ label, hash }) => ({ label, hash }))]
+const basicsIntro = computed(() => (en.value ? pllBasicsIntroEn : pllBasicsIntro))
+
+const tabs = computed(() => [
+  { label: en.value ? 'Basics' : '基礎知識', hash: 'basics' },
+  ...stages.value.map(({ label, hash }) => ({ label, hash })),
+])
 
 /** 選んでいるタブ。サーバー側とハイドレーションの時点では、常に基礎知識 */
 const active = ref('basics')
@@ -117,7 +147,7 @@ const active = ref('basics')
 /** URL のハッシュ(`#K2` など)からタブを選ぶ。知らないハッシュなら基礎知識 */
 function selectFromHash(hash: string) {
   const name = decodeURIComponent(hash.slice(1))
-  active.value = tabs.some((tab) => tab.hash === name) ? name : 'basics'
+  active.value = tabs.value.some((tab) => tab.hash === name) ? name : 'basics'
 }
 
 function onHashChange() {
@@ -150,7 +180,13 @@ onBeforeUnmount(() => {
     <h2>Megaminx PLL</h2>
 
     <!-- Claude のスキルの案内。zip は pnpm generate が記事のデータから組み立てて置く(scripts/build-pll-skill.mjs) -->
-    <p>
+    <p v-if="en">
+      Based on the recognition criteria on this page, I distribute a Claude skill that answers questions about Megaminx
+      PLL (in English too).
+      <a href="/megaminx/megaminx-pll-qa.zip" download>Download the skill</a> (zip) and upload it in the skill settings
+      of the Claude app.
+    </p>
+    <p v-else>
       このページの判断基準をもとに、メガミンクスのPLLの質問に答えるClaudeのスキルを配布しています。<a
         href="/megaminx/megaminx-pll-qa.zip"
         download
@@ -159,7 +195,11 @@ onBeforeUnmount(() => {
     </p>
 
     <!-- タブ。1 文字の段階(A、M、I など)が同じ幅になるよう、いちばん広い 1 文字(W)が収まる幅を下限にする -->
-    <div role="tablist" aria-label="Megaminx PLL のタブ" class="my-4 flex flex-wrap gap-1">
+    <div
+      role="tablist"
+      :aria-label="en ? 'Megaminx PLL tabs' : 'Megaminx PLL のタブ'"
+      class="my-4 flex flex-wrap gap-1"
+    >
       <button
         v-for="tab in tabs"
         :key="tab.hash"
@@ -182,7 +222,7 @@ onBeforeUnmount(() => {
     <div v-show="active === 'basics'" id="pll-tab-basics" role="tabpanel">
       <MegaminxPllBasicsBlock
         id-prefix="pll-basics-intro"
-        :paragraphs="pllBasicsIntro"
+        :paragraphs="basicsIntro"
         :examples="[]"
         :pending="true"
         class="mb-4"
@@ -215,7 +255,7 @@ onBeforeUnmount(() => {
     >
       <h3>{{ stage.heading }}</h3>
       <p v-if="stage.intro">{{ stage.intro }}</p>
-      <p v-else class="text-[#7a7a7a]">準備中</p>
+      <p v-else class="text-[#7a7a7a]">{{ t('comingSoon') }}</p>
       <MegaminxPllCase
         v-for="c in stage.cases"
         :key="c.name"

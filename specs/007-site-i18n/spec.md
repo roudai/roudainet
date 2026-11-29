@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-29
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "roudai.net を日本語と英語の2言語にする。決定事項:(1) URL:日本語は今の URL のまま(原則 II)、英語は /en/ を付けた別の URL(/en/、/en/pll/pll、/en/megaminx/megaminx-pll など)として静的に生成し、両方を検索に載せる(hreflang、<html lang>、タイトル・description も言語ごと)。(2) 切り替えの UI は MegaminxImageEditor(https://roudainet-cube-tools--pr2-alg-input-u7a1q2cw.web.app/guide、仕様は reference/I18N_SPEC.md)を参考に、ヘッダーに「EN / 日本語」のセグメント型の切り替えを置く。スマホの幅ではメニューの中に入る。押すと、いま見ているページの他方の言語の URL へ移る(ハッシュ、たとえば Megaminx PLL のタブ #F2-5 は保つ)。(3) 既定の言語は URL どおり。ブラウザの言語による自動の移動はしない。選んだ言語の保存もしない(URL が言語を表すため)。(4) 訳す範囲は全ページ:ヘッダー・メニュー・フッターなどの共通部分、ボタン・タブ・「準備中」などの UI、23 ページの本文、Megaminx PLL の基礎知識・段階の説明・151 ケースの判断基準・判断の図のラベル、スキルの配布の案内。訳さないもの:ケース名・グループ名・手順(回転記号)・人名・作品名・外部の固有名詞。(5) 英語の文章は Claude が下書きし、運営者が確認して直す。用語は skills/megaminx-pll-qa/references/glossary-en.md(pair、bar、block、headlights、fake pair、R block、Y pair など)にそろえる。量が多いので、ページのまとまり(共通部分とトップ、3x3 系の解法ページ、Megaminx・Clock、その他、Megaminx PLL)ごとに段階を分けて進め、各段階で運営者が確認する。(6) 英語の文が無い部分は、ビルドの検証で見つけられるようにする(英語のページに日本語の本文が残らない)。(7) 出力の検証(verify-output)は英語のページの存在も確かめる。英語のページは本番に無いので、本番とのパリティの確認(verify-parity)の対象には含めない。日本語のページは今のまま変えない(パリティを保つ)。(8) Megaminx PLL のスキル(megaminx-pll-qa)は今回の対象外で、日本語の記事から作るまま。(9) Cloudflare Web Analytics は両言語のページに入る。Constitution 原則 IV:パリティ確認後の、別の Spec としての機能の追加である。"
 
