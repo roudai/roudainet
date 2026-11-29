@@ -39,6 +39,12 @@ if (!existsSync(join(outputDir, 'megaminx', 'megaminx-pll-qa.zip'))) {
   errors.push('megaminx/megaminx-pll-qa.zip がありません(pnpm generate で作られる)')
 }
 
+// アクセス解析(Cloudflare Web Analytics): nuxt.config.ts の設定が消えていないこと
+const topPage = join(outputDir, 'index.html')
+if (existsSync(topPage) && !readFileSync(topPage, 'utf8').includes('static.cloudflareinsights.com/beacon.min.js')) {
+  errors.push('index.html に Cloudflare Web Analytics のスクリプトがありません')
+}
+
 if (!existsSync(join(outputDir, 'favicon.ico'))) {
   errors.push('favicon.ico がありません')
 }
@@ -95,5 +101,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `出力の検証に成功しました(CNAME、app-ads.txt、favicon.ico、移植済みの ${migratedPages.length} ページと新しい ${newPages.length} ページ、解法の画像があり、ads.txt と広告の痕跡がない)`,
+  `出力の検証に成功しました(CNAME、app-ads.txt、favicon.ico、アクセス解析のスクリプト、移植済みの ${migratedPages.length} ページと新しい ${newPages.length} ページ、解法の画像があり、ads.txt と広告の痕跡がない)`,
 )

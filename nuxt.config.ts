@@ -27,6 +27,14 @@ export default defineNuxtConfig({
         { name: 'format-detection', content: 'telephone=no' },
       ],
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+      script: [
+        // アクセス解析(Cloudflare Web Analytics)。Cookie を使わない。トークンは HTML に出る公開の値
+        {
+          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+          defer: true,
+          'data-cf-beacon': '{"token": "1053310c9ec24adea878c0b840a20465"}',
+        },
+      ],
     },
   },
 })
