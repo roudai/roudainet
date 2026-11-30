@@ -89,7 +89,9 @@ if (result.status === 'none') {
   if (symmetric) console.log('5 回対称のケースです。次のどの組を選んでも同じように揃います')
   for (const m of symmetric ? result.matches : result.matches.slice(0, 1)) {
     const parts = [
-      `回し始める前に:${u(m.preAuf)}(回すと、記事の図と同じ並びになる)`,
+      m.absorbed
+        ? `回し始める前に:${u(m.preAuf)}(手順の先頭の (${m.absorbed}) もまとめた U。回すと、手順の本体を回し始める向きになるので、先頭の (${m.absorbed}) は回さずに本体から回す)`
+        : `回し始める前に:${u(m.preAuf)}(回すと、手順を回し始める向きになる)`,
       `今の見え方:figure.mjs ${name} --rotate ${m.rotate[0]} の図と同じ並び${m.rotate.length > 1 ? '(どの向きでも同じ)' : ''}`,
       sides
         ? `回し終わった後に:${u(m.postAuf)}`

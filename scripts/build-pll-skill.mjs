@@ -63,6 +63,7 @@ const { version } = JSON.parse(execFileSync('node', ['-p', 'JSON.stringify(requi
 writeFileSync(join(vendor, 'VERSION'), `megaminx-image ${version}(MIT。roudai/megaminx-image の dist を写したもの)\n`)
 
 const {
+  E,
   FACE_NAMES,
   PLL_CASES,
   VERTEX_NAMES,
@@ -77,6 +78,9 @@ const {
   leadingAuf,
   moveCount,
   permutationOfAlg,
+  postAufByFrontEdge,
+  postAufText,
+  RELATIVE_FACE_NAMES,
   seenFromSides,
   seenFromStickers,
   sidesFromSeen,
@@ -294,8 +298,16 @@ for (const st of pllStages) {
     }
     const preAuf = leadingAuf(c.alg)
     const inverse = inverseCase(caseName)
-    article.cases[caseName] = { stage: st.label, marks, moves, preAuf, inverse }
-    summary.push({ stage: st.label, name: caseName, moves, preAuf, inverse })
+    const postAuf = postAufByFrontEdge(caseName)
+    article.cases[caseName] = { stage: st.label, marks, moves, preAuf, inverse, postAufByFrontEdge: postAuf }
+    summary.push({
+      stage: st.label,
+      name: caseName,
+      moves,
+      preAuf,
+      inverse,
+      noAufEdge: RELATIVE_FACE_NAMES[postAuf.indexOf('')],
+    })
     const fs = features(colorsOfAlg(c.alg))
     const loose = fs.filter((f) => f.kind === 'ペア' && !f.inBlock).length
     const p = permutationOfAlg(c.alg)
@@ -310,6 +322,7 @@ for (const st of pllStages) {
       `- 手数:${moves ?? '?'} 手`,
       ...(preAuf ? [`- 回し始める前の AUF:\`${preAuf}\`(手順の先頭の括弧。手数には数えない)`] : []),
       `- 逆のケース(この手順の逆手順で揃うケース):${inverse === caseName ? '自分自身' : inverse}`,
+      `- 回し終わった後の U(手順の本体を回し始める向き${preAuf ? `(先頭の \`(${preAuf})\` を回した後)` : ''}で、手前のエッジがどの面の色かで決まる):${postAufText(caseName)}`,
       // 確率は、ほとんどが 1/144 で答えに入れても意味が薄いので、1/720 の 5 回対称のケースだけ書く(ほかは基礎知識の豆知識の枠)
       ...(isSymmetric(c.alg) ? ['- 5 回対称(U で回しても同じ形)のため、出る確率は 1/720'] : []),
       '',
@@ -412,22 +425,22 @@ writeFileSync(join(dir, 'scripts', 'data', 'article.json'), JSON.stringify(artic
     '- 「自分自身」は、逆手順でも同じケースが揃う(同じケースの逆向きの動きが、向きと AUF を除いて同じ)。',
     '- 記事の判断基準の「〇〇の逆手順」の文は、この列と一致することを組み立てで確かめている。',
     '',
-    '## 回し終わった後の AUF(ケースごとには決まらない)',
+    '## 回し終わった後の U(手前のエッジの色で決まる)',
     '',
-    '- 記事の図は、記事の手順で AUF なしにちょうど揃う状態で描いてある(側面の色との位置関係も込み)。',
-    '- 実際に要る AUF は、模様を図と同じ並びにしたとき、側面の色が図から何面ずれているかで決まる。ケースではなく手元の状態で変わる。',
-    '- 決め方:図と同じ並び(回し始める前の AUF の後)にしたら、どれか 1 枚(たとえば手前の面のエッジ)について、手元の色が「どの面の色か」を見る。',
-    '  図でその位置にある色の面から、右隣の方向(手前 → 右下 → 右上 → 左上 → 左下 → 手前 の向き)に k 面先の面の色なら、',
-    "  回し終わった後に U' を k 回回す(k = 0:要らない、1:U'、2:U2'、3:U2、4:U)。",
-    '- 手元の色を伝えてもらえれば、`scripts/identify.mjs`(側面の色つき)が回し終わった後の U まで計算する。',
+    '- 回し終わった後に U が要るかは、ケースだけでは決まらず、手元の上面が側面の色とどれだけずれているかで決まる。',
+    '- 手順の本体を回し始める向き(先頭の括弧の AUF があれば、それを回した後)で、**手前のエッジがどの面の色か**を見れば決まる。図は要らない。',
+    '- 下の表の「要らない色」は、回し終わった後の U が要らないときの、手前のエッジの色。',
+    "  手前のエッジの色がそこから右隣の向き(手前 → 右下 → 右上 → 左上 → 左下 → 手前)に k 面先の面の色なら、回し終わった後に U' を k 回回す(k = 1:U'、2:U2'、3:U2、4:U)。",
+    '- ケースごとの 5 通りの対応は、cases の各ケースの節の「回し終わった後の U」に書いてある。',
+    '- 手元の色を伝えてもらえれば、`scripts/identify.mjs`(側面の色つき)も回し終わった後の U まで計算する。',
     '',
     '## 一覧',
     '',
-    '| 段階 | ケース | 手数 | 回し始める前の AUF | 逆のケース |',
-    '| --- | --- | --- | --- | --- |',
+    '| 段階 | ケース | 手数 | 回し始める前の AUF | 逆のケース | 後の U が要らない手前のエッジの色 |',
+    '| --- | --- | --- | --- | --- | --- |',
     ...summary.map(
       (r) =>
-        `| ${r.stage} | ${r.name} | ${r.moves ?? '?'} | ${r.preAuf ? `\`${r.preAuf}\`` : ''} | ${r.inverse === r.name ? '自分自身' : r.inverse} |`,
+        `| ${r.stage} | ${r.name} | ${r.moves ?? '?'} | ${r.preAuf ? `\`${r.preAuf}\`` : ''} | ${r.inverse === r.name ? '自分自身' : r.inverse} | ${r.noAufEdge} |`,
     ),
   ]
   writeFileSync(join(dir, 'references', 'article', 'summary.md'), lines.join('\n') + '\n')
@@ -506,6 +519,7 @@ writeFileSync(join(dir, 'scripts', 'data', 'article.json'), JSON.stringify(artic
   const words = new Map(homeSides.map((c, i) => [c, ['赤', 'black', '黄色', 'Blue', 'しろ'][i]]))
   let count = 0
   for (const c of PLL_CASES) {
+    const turnsOfLead = ['', 'U', 'U2', "U2'", "U'"].indexOf(leadingAuf(c.alg))
     for (let a = 0; a < 5; a++) {
       for (let b = 0; b < 5; b++) {
         count++
@@ -515,9 +529,18 @@ writeFileSync(join(dir, 'scripts', 'data', 'article.json'), JSON.stringify(artic
         const made = [turns(b), invert(c.alg), turns(a), ...rotations].filter(Boolean).join(' ')
         if (top15(stickerColors({ alg: made })).join('') !== s.join(''))
           errors.push(`判定の自己確認:${c.name} a=${a} b=${b} の状態が手順と合わない`)
+        // 手前のエッジの色で決める回し終わった後の U(手順の本体を回し始める向き = a が先頭の括弧の AUF の回数のとき)
+        if (a === turnsOfLead) {
+          const m = (homeSides.indexOf(s[E(2) - 11]) - 2 + 5) % 5
+          if (postAufByFrontEdge(c.name)[m] !== auf(-b)) {
+            errors.push(`判定の自己確認:${c.name} b=${b} で、手前のエッジの色で決めた回し終わった後の U が合わない`)
+          }
+        }
         const want = (r, withPost) =>
           r.status === 'match' &&
-          r.matches.some((m) => m.case === c.name && m.preAuf === auf(-a) && (!withPost || m.postAuf === auf(-b)))
+          r.matches.some(
+            (m) => m.case === c.name && m.preAuf === auf(turnsOfLead - a) && (!withPost || m.postAuf === auf(-b)),
+          )
         const seen = seenFromStickers(s.map((x) => words.get(x)))
         const seenSides = seenFromSides(homeSides.map((x) => words.get(x)))
         const byWords = identify({ stickers: stickersFromSeen(seen), sides: sidesFromSeen(seenSides) })
@@ -527,7 +550,13 @@ writeFileSync(join(dir, 'scripts', 'data', 'article.json'), JSON.stringify(artic
         if (!want(byNumber, true)) errors.push(`判定の自己確認:${c.name} a=${a} b=${b}(番号の形)が外れた`)
         if (!want(noSides, false)) errors.push(`判定の自己確認:${c.name} a=${a} b=${b}(側面の色なし)が外れた`)
         for (const m of byNumber.matches) {
-          const solve = [m.preAuf, c.alg, m.postAuf, rotations.length ? invert(rotations.join(' ')) : '']
+          // 回し始める前の U は先頭の括弧の AUF をまとめたものなので、手順は本体から回す
+          const solve = [
+            m.preAuf,
+            withoutLeadingAuf(c.alg),
+            m.postAuf,
+            rotations.length ? invert(rotations.join(' ')) : '',
+          ]
             .filter(Boolean)
             .join(' ')
           const after = stickerColors({ start: made, alg: solve }).join('')

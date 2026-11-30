@@ -125,7 +125,7 @@ description: "008 のタスク:Megaminx PLL のスキルに、英語の記事・
 
 - [X] T029 `skills/megaminx-pll-qa/SKILL.md` を通して読み、足した節の重なりと、英語・日本語の答え方の食い違いを直す。500 行を超えないこと
 - [X] T030 `pnpm lint`、`pnpm typecheck`、`pnpm generate`、`pnpm verify` を実行し、すべて成功することと、`.output/public/megaminx/megaminx-pll-qa.zip` が新しい中身であることを確かめる。`pnpm generate` の時間の増加を plan.md の Performance Goals に記録する
-- [ ] T031 quickstart.md の 4(Claude アプリでの答え)を運営者に確かめてもらう。zip の置き場所を伝える
+- [X] T031 quickstart.md の 4(Claude アプリでの答え)を運営者に確かめてもらう。zip の置き場所を伝える
 - [X] T032 spec.md の Status を Implemented にし、実装で決めた細部(rotate と a の対応、後の AUF の一般の決まりの言い方)を research.md に追記する
 
 ---

@@ -370,10 +370,20 @@ function countProblem(stickers, sides) {
   return null
 }
 
+/** U の記号(''・U・U2・U2'・U')を、U を何回回すか(0–4)にする */
+const turnsOf = (m) => ['', 'U', 'U2', "U2'", "U'"].indexOf(m)
+
+/**
+ * 回し始める前の U。手順の先頭の括弧の AUF があれば、それもまとめた 1 つの U にする
+ * (回した後は、手順の本体(先頭の括弧の後)から回し始める)
+ */
+const preAufOf = (name, a) => auf(-a + turnsOf(leadingAuf(algOf(name))))
+
 /**
  * 15 枚の色(番号 11–25 の順)と、側面の色(面 0–4 の順。無くてよい)から、ケースを当てる。
  * 返す値:{ status: 'match' | 'solved' | 'none', matches: [{ case, preAuf, rotate, postAuf? }], auf?, reason? }
- * preAuf は回し始める前、postAuf は回し終わった後に回す U(側面の色があるときだけ)。
+ * preAuf は回し始める前に回す U(手順の先頭の括弧の AUF もまとめたもの。回した後は手順の本体から回す)、
+ * absorbed はまとめた先頭の括弧の AUF(無ければ '')、postAuf は回し終わった後に回す U(側面の色があるときだけ)。
  * rotate は、今の見え方と同じ模様になる図の向き(figure.mjs の --rotate)
  */
 export function identify({ stickers, sides }) {
@@ -393,7 +403,8 @@ export function identify({ stickers, sides }) {
       status: 'match',
       matches: hits.map((h) => ({
         case: h.case,
-        preAuf: auf(-h.a),
+        preAuf: preAufOf(h.case, h.a),
+        absorbed: leadingAuf(algOf(h.case)),
         rotate: t.rotates.get(`${h.case}/${h.a}`),
         postAuf: auf(-h.b),
       })),
@@ -405,8 +416,37 @@ export function identify({ stickers, sides }) {
   if (!hits.length) return { status: 'none', matches: [], reason: 'どのケースの並びとも一致しない' }
   return {
     status: 'match',
-    matches: hits.map((h) => ({ case: h.case, preAuf: auf(-h.a), rotate: t.rotates.get(`${h.case}/${h.a}`) })),
+    matches: hits.map((h) => ({
+      case: h.case,
+      preAuf: preAufOf(h.case, h.a),
+      absorbed: leadingAuf(algOf(h.case)),
+      rotate: t.rotates.get(`${h.case}/${h.a}`),
+    })),
   }
+}
+
+/** 手前の面から右隣の向きに m 面先の面の呼び方(m = 0–4) */
+export const RELATIVE_FACE_NAMES = ['手前の面', '右下の面(手前の右隣)', '右上の面', '左上の面', '左下の面(手前の左隣)']
+
+/**
+ * 回し終わった後の U を、手前のエッジの色で決める表。
+ * 手順の本体を回し始める向き(先頭の括弧の AUF があれば、それを回した後。記事の判断の図の「開始の向き」)で、手前のエッジ(番号 18)が
+ * 手前の面から右隣の向きに m 面先の面の色なら、回し終わった後に要る U は返す配列の m 番目('' は要らない)
+ */
+export function postAufByFrontEdge(name) {
+  const { homeSides } = stateTable()
+  const d = mod(homeSides.indexOf(colorsOfAlg(withoutLeadingAuf(algOf(name)))[E(2)]) - 2)
+  return [0, 1, 2, 3, 4].map((m) => auf(d - m))
+}
+
+/** postAufByFrontEdge の表を、要らない色から順に「〇〇の面の色 → U」の文にする */
+export function postAufText(name) {
+  const table = postAufByFrontEdge(name)
+  const d = table.indexOf('')
+  return [0, 1, 2, 3, 4]
+    .map((k) => mod(d + k))
+    .map((m) => `${RELATIVE_FACE_NAMES[m]}の色 → ${table[m] || '要らない'}`)
+    .join('、')
 }
 
 /** 手順の先頭の括弧の AUF(`(U)` なら `U`)。無ければ '' */
