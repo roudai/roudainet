@@ -65,6 +65,11 @@ const lang = useLang()
         find it useful yet).
       </p>
       <p>
+        The English pages on this site are translated from the original Japanese with the help of AI, so some wording
+        may be unnatural or inaccurate. If something is unclear, please refer to the Japanese page, and feel free to
+        report mistakes through the Issues below.
+      </p>
+      <p>
         If you want to learn how to solve the Rubik's Cube, try the page below (in Japanese).<br />
         <a href="https://select.tribox.com/pages/start">tribox: Your first speedcube</a>
       </p>
