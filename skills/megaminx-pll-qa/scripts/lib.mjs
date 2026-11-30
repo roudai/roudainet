@@ -249,6 +249,188 @@ export function isSymmetric(caseAlg) {
   return new Set(map.values()).size === map.size
 }
 
+// ---- 色からの判定・逆のケース・手数(008) ----
+// 手元の状態を「揃った状態 → U を b 回 → ケースの手順の逆 → U を a 回」と表す。
+// 揃えるには、U' を a 回(回し始める前)→ 手順 → U' を b 回(回し終わった後)。
+
+/** U を n 回(5 を法とする)にあたる記号。0 回は '' */
+export const auf = (n) => ['', 'U', 'U2', "U2'", "U'"][mod(n)]
+
+/** U を n 回の手順の文字列 */
+const turns = (n) => Array(mod(n)).fill('U').join(' ')
+
+/** 26 色のうち、側面の上の列(番号 11–25)の 15 枚 */
+export const top15 = (s) => s.slice(11, 26)
+
+/** 「揃った状態 → U を b 回 → 手順の逆 → U を a 回」の 26 色 */
+export function stateColors(caseAlg, a = 0, b = 0) {
+  const start = turns(b)
+  return stickerColors({ ...(start ? { start } : {}), case: `${"U' ".repeat(mod(a))}${caseAlg}` })
+}
+
+/** 色を言葉で並べるときの面の順番:手前の面から右隣の面へ(手前 → 右下 → 右上 → 左上 → 左下)。値は面の番号 */
+export const SEEN_FACES = [2, 3, 4, 0, 1]
+
+/** 言葉で並べた形(手前の面から、各面は左から右の 3 枚 × 5)を、番号 11–25 の順の 15 枚にする */
+export function stickersFromSeen(groups) {
+  const out = Array(15)
+  SEEN_FACES.forEach((k, i) => {
+    for (let j = 0; j < 3; j++) out[L(k) - 11 + j] = groups[i][j]
+  })
+  return out
+}
+
+/** 番号 11–25 の順の 15 枚を、言葉で並べる形(手前の面から 3 枚 × 5)にする */
+export const seenFromStickers = (stickers) => SEEN_FACES.map((k) => stickers.slice(L(k) - 11, L(k) - 11 + 3))
+
+/** 手前の面から右隣へ並べた側面の色を、面 0–4 の順にする(逆も同じ形で使えるよう、面の番号で置く) */
+export function sidesFromSeen(seenSides) {
+  const out = Array(5)
+  SEEN_FACES.forEach((k, i) => (out[k] = seenSides[i]))
+  return out
+}
+
+/** 面 0–4 の順の側面の色を、手前の面から右隣への順にする */
+export const seenFromSides = (sides) => SEEN_FACES.map((k) => sides[k])
+
+/** 15 枚の色を、側面の色(面 0–4 の順)から面の番号に置き換えた文字列。側面の色に無い色があれば null */
+export function faceKey(stickers, sides) {
+  const face = new Map(sides.map((c, k) => [c, k]))
+  let key = ''
+  for (const c of stickers) {
+    if (!face.has(c)) return null
+    key += face.get(c)
+  }
+  return key
+}
+
+/** 15 枚の色を、出てきた順に a・b・c… と付け替えた文字列(色の名前によらない模様) */
+export function patternKey(stickers) {
+  const m = new Map()
+  let key = ''
+  for (const c of stickers) {
+    if (!m.has(c)) m.set(c, String.fromCharCode(97 + m.size))
+    key += m.get(c)
+  }
+  return key
+}
+
+let table
+/**
+ * 151 ケース × a × b の状態の対応表(1 回だけ作る)。
+ * byFace:faceKey(既定の配色)→ [{ case, a, b }]、byPattern:patternKey → [{ case, a }]、
+ * rotates:`ケース/a` → その模様と同じ模様になる図の向き(figure.mjs の --rotate)の一覧、
+ * solvedFace:揃った状態に U を n 回の faceKey → n、solvedPattern:揃った状態の patternKey
+ */
+export function stateTable() {
+  if (table) return table
+  const solved = stickerColors({})
+  const homeSides = [0, 1, 2, 3, 4].map((k) => solved[E(k)])
+  const byFace = new Map()
+  const byPattern = new Map()
+  const rotates = new Map()
+  const push = (m, k, v) => (m.has(k) ? m.get(k).push(v) : m.set(k, [v]))
+  for (const c of PLL_CASES) {
+    const figure = [0, 1, 2, 3, 4].map((r) => patternKey(top15(colorsOfAlg(c.alg, r))))
+    for (let a = 0; a < 5; a++) {
+      for (let b = 0; b < 5; b++) {
+        const s = top15(stateColors(c.alg, a, b))
+        push(byFace, faceKey(s, homeSides), { case: c.name, a, b })
+        if (b === 0) {
+          const p = patternKey(s)
+          push(byPattern, p, { case: c.name, a })
+          rotates.set(
+            `${c.name}/${a}`,
+            figure.flatMap((f, r) => (f === p ? [r] : [])),
+          )
+        }
+      }
+    }
+  }
+  const solvedFace = new Map(
+    [0, 1, 2, 3, 4].map((n) => [faceKey(top15(stickerColors(n ? { alg: turns(n) } : {})), homeSides), n]),
+  )
+  const solvedPattern = patternKey(top15(solved))
+  table = { byFace, byPattern, rotates, solvedFace, solvedPattern, homeSides }
+  return table
+}
+
+/** 色の数の誤りを探す(5 色が 3 枚ずつのはず)。誤りの説明、無ければ null */
+function countProblem(stickers, sides) {
+  const counts = new Map()
+  for (const c of stickers) counts.set(c, (counts.get(c) ?? 0) + 1)
+  if (sides) {
+    if (new Set(sides).size !== 5) return `側面の色が 5 色になっていない(${sides.join('・')})`
+    const extra = [...counts.keys()].filter((c) => !sides.includes(c))
+    if (extra.length) return `側面の色に無い色がある(${extra.join('・')})`
+  }
+  if (counts.size !== 5) return `色が ${counts.size} 種類ある(5 種類のはず)`
+  const wrong = [...counts].filter(([, n]) => n !== 3)
+  if (wrong.length) return `3 枚ずつでない色がある(${wrong.map(([c, n]) => `${c} ${n} 枚`).join('・')})`
+  return null
+}
+
+/**
+ * 15 枚の色(番号 11–25 の順)と、側面の色(面 0–4 の順。無くてよい)から、ケースを当てる。
+ * 返す値:{ status: 'match' | 'solved' | 'none', matches: [{ case, preAuf, rotate, postAuf? }], auf?, reason? }
+ * preAuf は回し始める前、postAuf は回し終わった後に回す U(側面の色があるときだけ)。
+ * rotate は、今の見え方と同じ模様になる図の向き(figure.mjs の --rotate)
+ */
+export function identify({ stickers, sides }) {
+  if (!Array.isArray(stickers) || stickers.length !== 15 || stickers.some((c) => !c)) {
+    throw new Error('色は 15 枚すべてを渡してください')
+  }
+  if (sides && (sides.length !== 5 || sides.some((c) => !c))) throw new Error('側面の色は 5 つすべてを渡してください')
+  const t = stateTable()
+  const problem = countProblem(stickers, sides)
+  if (problem) return { status: 'none', matches: [], reason: problem }
+  if (sides) {
+    const key = faceKey(stickers, sides)
+    if (t.solvedFace.has(key)) return { status: 'solved', matches: [], auf: auf(-t.solvedFace.get(key)) }
+    const hits = t.byFace.get(key) ?? []
+    if (!hits.length) return { status: 'none', matches: [], reason: 'どのケースの並びとも一致しない' }
+    return {
+      status: 'match',
+      matches: hits.map((h) => ({
+        case: h.case,
+        preAuf: auf(-h.a),
+        rotate: t.rotates.get(`${h.case}/${h.a}`),
+        postAuf: auf(-h.b),
+      })),
+    }
+  }
+  const key = patternKey(stickers)
+  if (key === t.solvedPattern) return { status: 'solved', matches: [], auf: undefined }
+  const hits = t.byPattern.get(key) ?? []
+  if (!hits.length) return { status: 'none', matches: [], reason: 'どのケースの並びとも一致しない' }
+  return {
+    status: 'match',
+    matches: hits.map((h) => ({ case: h.case, preAuf: auf(-h.a), rotate: t.rotates.get(`${h.case}/${h.a}`) })),
+  }
+}
+
+/** 手順の先頭の括弧の AUF(`(U)` なら `U`)。無ければ '' */
+export const leadingAuf = (alg) => alg.match(/^\((U[0-9]*'?)\)/)?.[1] ?? ''
+
+/** 手数:先頭の括弧の AUF と持ち替え(x・y・z)を除いた回転記号の数。先頭以外に括弧があれば例外 */
+export function moveCount(alg) {
+  const body = alg.replace(/^\(U[0-9]*'?\)\s*/, '')
+  if (/[()]/.test(body)) throw new Error(`先頭以外に括弧がある手順は、手数の数え方が決まりません: ${alg}`)
+  return body
+    .trim()
+    .split(/\s+/)
+    .filter((m) => m && !/^[xyz]/.test(m)).length
+}
+
+/** ケースの手順の逆手順で揃うケース(揃った状態に手順を回した状態の模様で引く)。1 つに決まらなければ例外 */
+export function inverseCase(name) {
+  const { byPattern } = stateTable()
+  const s = top15(stickerColors({ alg: algOf(name) }))
+  const names = [...new Set((byPattern.get(patternKey(s)) ?? []).map((h) => h.case))]
+  if (names.length !== 1) throw new Error(`${name} の逆のケースが 1 つに決まりません(${names.join('・') || 'なし'})`)
+  return names[0]
+}
+
 // 誤り(ケース名の打ち間違い、読めない手順など)は、スタックトレースでなく一言で出す
 process.on('uncaughtException', (e) => {
   console.error(`エラー: ${e.message}`)

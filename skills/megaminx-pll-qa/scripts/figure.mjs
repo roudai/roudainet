@@ -7,6 +7,7 @@
 //   node figure.mjs A1+ --show 17,18,19          番号を指定して色を残す(references/stickers.md)
 //   node figure.mjs A1+ --arrows corners         ピースの動きの矢印(corners・edges・all)
 //   node figure.mjs A1+ --mark 0                 記事の判断の図(0 から数える。cases の「判断の図」の番号)
+//   node figure.mjs A1+ --mark 0 --lang en       同じ図で、注釈を英語の記事のラベルにする(英語で答えるとき)
 //   node figure.mjs --alg "R U R' ..."           手順で揃うケースの図(ケース名が分からないとき)
 //   node figure.mjs --setup "R U R' ..."         揃った状態にこの手順を回した状態の図
 //   --size 300(既定)、--out 出力先(既定は ./<名前>.svg)、--background なし にすると透明
@@ -25,6 +26,7 @@ let arrowKind
 let size = 300
 let out
 let background = '#ffffff'
+let lang = 'ja'
 for (let i = 0; i < args.length; i++) {
   const a = args[i]
   if (a === '--rotate') rotate = Number(args[++i])
@@ -41,11 +43,12 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--background') background = args[++i] === 'なし' ? null : args[i]
   else if (a === '--alg') caseAlg = args[++i]
   else if (a === '--setup') setupAlg = args[++i]
+  else if (a === '--lang') lang = args[++i]
   else name = a
 }
 if (!name && !caseAlg && !setupAlg) {
   console.error(
-    '使い方: node figure.mjs <ケース名> [--rotate n] [--feature 種類[@位置]] [--show 番号,...] [--arrows corners|edges|all] [--mark i] [--size n] [--out file.svg]',
+    '使い方: node figure.mjs <ケース名> [--rotate n] [--feature 種類[@位置]] [--show 番号,...] [--arrows corners|edges|all] [--mark i [--lang en]] [--size n] [--out file.svg]',
   )
   process.exit(1)
 }
@@ -68,9 +71,15 @@ if (mark !== undefined) {
   options.case = m.start ? withoutLeadingAuf(caseAlg) : caseAlg
   options.show = m.show
   if (m.arrows) options.arrows = m.arrows
-  notes.push(
-    `記事の判断の図 ${mark}「${(m.label ?? '').replace(/\n/g, '')}」${m.start ? '(手順の先頭の AUF を回した後の向き)' : ''}`,
-  )
+  if (lang === 'en') {
+    notes.push(
+      `Article diagram ${mark}, label "${(m.labelEn ?? '').replace(/\n/g, ' ')}"${m.start ? ' (orientation after the leading AUF of the algorithm)' : ''}`,
+    )
+  } else {
+    notes.push(
+      `記事の判断の図 ${mark}「${(m.label ?? '').replace(/\n/g, '')}」${m.start ? '(手順の先頭の AUF を回した後の向き)' : ''}`,
+    )
+  }
 } else {
   if (setupAlg) options.alg = setupAlg
   else options.case = caseAlg
