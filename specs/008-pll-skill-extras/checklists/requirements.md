@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Megaminx PLL のスキルに、英語の記事・色からの判定・間違えやすい組・逆手順・手数と AUF を足す
+# Specification Quality Checklist: Megaminx PLL のスキルに、英語の記事・色からの判定・間違えやすい組・逆手順・手数を足す
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-11-30
