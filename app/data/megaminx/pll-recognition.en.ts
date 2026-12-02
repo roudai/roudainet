@@ -266,15 +266,17 @@ export const pllRecognitionEn: Record<string, string[]> = {
   'J3-': ['The inverse of J2-. Headlights are somewhere not touching the mirrored J block.'],
   M: ['The starting position is exactly the same as U2. Recognize it only by whether there is a fake block.'],
   'N1+': [
-    'If only one pair is solved, bring that pair to the lower left. If two are solved, of the two adjacent unsolved pairs, bring the one that matches the neighboring face to the lower left.',
+    'On each face, the edge forms a pair with the right corner. If only one pair is solved, bring that pair to the lower left. If two are solved, of the two adjacent unsolved pairs, bring the one that matches the neighboring face to the lower left.',
   ],
   'N1-': [
-    'If only one pair is solved, bring that pair to the lower right. If two are solved, of the two adjacent unsolved pairs, bring the one that matches the neighboring face to the lower right.',
+    'On each face, the edge forms a pair with the left corner. If only one pair is solved, bring that pair to the lower right. If two are solved, of the two adjacent unsolved pairs, bring the one that matches the neighboring face to the lower right.',
   ],
   'N2+': [
-    'Similar to N1+, but on every side the corners on the left and right side faces are the same color. Or, from any angle, one edge is solved. You can start from any angle.',
+    'On each face, the edge forms a pair with the right corner. Similar to N1+, but on every side the corners on the left and right side faces are the same color. Or, from any angle, one edge is solved. You can start from any angle.',
   ],
-  'N2-': ['Similar to N1-, and recognized the same way as N2+. You can also start it from any angle.'],
+  'N2-': [
+    'On each face, the edge forms a pair with the left corner. Similar to N1-, and told apart from N1- the same way as N2+. You can also start it from any angle.',
+  ],
   T1: ['The only pattern with four pairs. The same algorithm as the T-Perm on 3x3.'],
   'T2+': [
     'There are two headlights, and one of them is made of two pairs. With the two headlights at the front and upper left, the headlights made of pairs are at the front.',
