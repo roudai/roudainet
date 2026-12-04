@@ -101,7 +101,7 @@ description: "009 のタスク:Megaminx PLL のスキルを、Claude Code のプ
 - [X] T015 品質ゲートを通す:`pnpm lint`、`pnpm typecheck`、`pnpm generate`、`pnpm verify`
 - [X] T016 T001 で取っておいた zip の中身の一覧と、今の `.skill-build/megaminx-pll-qa.zip` の一覧が同じであることを確かめる(FR-013)。`main` に生成物が入っていないこと(`git status` に `.skill-build` が出ない)を確かめる(SC-006)
 - [X] T017 spec.md の Status を `Implemented` にし、plan.md の Performance Goals に、手元で計った `build-pll-plugin.mjs` の時間を書き足す
-- [ ] T018 運営者が `main` に push したあと(push は運営者の了承を得てから)、quickstart.md の 4 を確かめる:Actions の `deploy` と `skill-dist` が成功、`skill-dist` ブランチに配布物だけがある、別の設定フォルダで `roudai/roudainet#skill-dist` から入る、SKILL.md の版の表示がサイトの zip と同じ。CI(ci.yml)の配布物の検証が、ubuntu でログインなしに通ったこと、actionlint のジョブが通ったことも確かめる
+- [X] T018 運営者が `main` に push したあと(push は運営者の了承を得てから)、quickstart.md の 4 を確かめる:Actions の `deploy` と `skill-dist` が成功、`skill-dist` ブランチに配布物だけがある、別の設定フォルダで `roudai/roudainet#skill-dist` から入る、SKILL.md の版の表示がサイトの zip と同じ。CI(ci.yml)の配布物の検証が、ubuntu でログインなしに通ったこと、actionlint のジョブが通ったことも確かめる
 
 ---
 
