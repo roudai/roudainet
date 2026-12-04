@@ -1,0 +1,10 @@
+{
+  "name": "megaminx-pll",
+  "description": "Answers questions about Megaminx PLL (151 cases) based on the recognition guide on roudai.net. メガミンクスの PLL の質問に、roudai.net の記事の判断基準と計算で答えるスキル。",
+  "author": {
+    "name": "roudai",
+    "url": "https://roudai.net"
+  },
+  "homepage": "https://roudai.net/megaminx/megaminx-pll",
+  "repository": "https://github.com/roudai/roudainet"
+}

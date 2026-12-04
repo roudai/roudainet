@@ -1,0 +1,15 @@
+{
+  "name": "roudai",
+  "owner": {
+    "name": "roudai",
+    "url": "https://roudai.net"
+  },
+  "description": "Skills from roudai.net. roudai.net のスキル。",
+  "plugins": [
+    {
+      "name": "megaminx-pll",
+      "source": "./plugins/megaminx-pll",
+      "description": "Answers questions about Megaminx PLL (151 cases) based on the recognition guide on roudai.net. メガミンクスの PLL の質問に、roudai.net の記事の判断基準と計算で答えるスキル。"
+    }
+  ]
+}
