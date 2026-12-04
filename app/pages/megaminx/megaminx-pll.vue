@@ -179,32 +179,33 @@ onBeforeUnmount(() => {
   <div>
     <h2>Megaminx PLL</h2>
 
-    <!-- Claude のスキルの案内。zip は pnpm generate が記事のデータから組み立てて置く(scripts/build-pll-skill.mjs) -->
-    <p v-if="en">
-      Based on the recognition criteria on this page, I distribute a Claude skill that answers questions about Megaminx
-      PLL (in English too).
-      <a href="/megaminx/megaminx-pll-qa.zip" download>Download the skill</a> (zip) and upload it in the skill settings
-      of the Claude app.
-    </p>
-    <p v-else>
-      このページの判断基準をもとに、メガミンクスのPLLの質問に答えるClaudeのスキルを配布しています。<a
-        href="/megaminx/megaminx-pll-qa.zip"
-        download
-        >スキルをダウンロード</a
-      >（zip）して、Claudeアプリのスキルの設定からアップロードしてください。
-    </p>
-    <!-- Claude Code 向け。skill-dist ブランチは deploy.yml の skill-dist ジョブが作る(scripts/build-pll-plugin.mjs) -->
-    <p v-if="en">
-      In Claude Code, you can also install it with <code>/plugin marketplace add roudai/roudainet#skill-dist</code> and
-      <code>/plugin install megaminx-pll@roudai</code>. It is updated along with this page; run
-      <code>/plugin marketplace update roudai</code> to get the latest version.
-    </p>
-    <p v-else>
-      Claude Codeでは、<code>/plugin marketplace add roudai/roudainet#skill-dist</code>と<code
-        >/plugin install megaminx-pll@roudai</code
-      >でも入れられます。このページを直すと一緒に新しくなり、<code>/plugin marketplace update roudai</code
-      >で更新できます。
-    </p>
+    <!-- Claude のスキルの案内。手順(タブ)が下に押し出されないよう、折りたたんでおく -->
+    <details class="mb-4">
+      <summary class="cursor-pointer text-bulma-link">
+        {{
+          en
+            ? 'I distribute a Claude skill that answers questions about Megaminx PLL'
+            : 'メガミンクスのPLLの質問に答えるClaudeのスキルを配布しています'
+        }}
+      </summary>
+      <!-- zip は pnpm generate が記事のデータから組み立てて置く(scripts/build-pll-skill.mjs) -->
+      <p v-if="en">
+        It answers based on the recognition criteria on this page (in English too).
+        <a href="/megaminx/megaminx-pll-qa.zip" download>Download the skill</a> (zip) and upload it in the skill
+        settings of the Claude app.
+      </p>
+      <p v-else>
+        このページの判断基準をもとに答えます。<a href="/megaminx/megaminx-pll-qa.zip" download>スキルをダウンロード</a
+        >（zip）して、Claudeアプリのスキルの設定からアップロードしてください。
+      </p>
+      <!-- Claude Code 向け。skill-dist ブランチは deploy.yml の skill-dist ジョブが作る(scripts/build-pll-plugin.mjs) -->
+      <p v-if="en">In Claude Code, you can also install it by running these two commands in order.</p>
+      <p v-else>Claude Codeでは、次の2つのコマンドを順に実行しても入れられます。</p>
+      <pre><code>/plugin marketplace add roudai/roudainet#skill-dist
+/plugin install megaminx-pll@roudai</code></pre>
+      <p v-if="en">Run <code>/plugin marketplace update roudai</code> to update to the latest version of the skill.</p>
+      <p v-else><code>/plugin marketplace update roudai</code>で最新のスキルに更新できます。</p>
+    </details>
 
     <!-- タブ。1 文字の段階(A、M、I など)が同じ幅になるよう、いちばん広い 1 文字(W)が収まる幅を下限にする -->
     <div
