@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+# 書き込みの権限は、skill-dist ジョブ(Claude Code のプラグインの配布物を skill-dist ブランチに push する。009)だけに付ける。
+# skill-dist ジョブが失敗しても、Pages の公開(deploy ジョブ)は止めない(どちらも build だけを待つ)
+
 # デプロイが重なった場合は、実行中のものを止めずに順番に処理する
 concurrency:
   group: pages
@@ -34,6 +37,13 @@ jobs:
         with:
           path: .output/public
 
+      # zip にしたのと同じスキルを、skill-dist ジョブに渡す(組み立て直さない)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: megaminx-pll-qa
+          path: .skill-build/megaminx-pll-qa
+          retention-days: 1
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -46,3 +56,58 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Claude Code のプラグインの配布物を作って検証し、中身が変わったときだけ skill-dist ブランチに push する(009)
+  skill-dist:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: megaminx-pll-qa
+          path: .skill-build/megaminx-pll-qa
+
+      - name: スキルのプラグインを作る
+        id: plugin
+        run: |
+          set -euo pipefail
+          node scripts/build-pll-plugin.mjs | tee build.log
+          echo "release=$(sed -n 's/^release: //p' build.log)" >> "$GITHUB_OUTPUT"
+
+      # 版を固定する理由は ci.yml と同じ。通らなければ push しない
+      - name: スキルのプラグインを検証
+        run: npx -y @anthropic-ai/claude-code@2.1.336 plugin validate .skill-build/skill-dist
+
+      # push 先は skill-dist だけ。無ければ main の履歴とつながらないブランチを作る
+      - name: skill-dist ブランチに push
+        env:
+          RELEASE: ${{ steps.plugin.outputs.release }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/skill-dist"
+          if git fetch --depth 1 origin skill-dist; then
+            git worktree add --detach "$work" FETCH_HEAD
+          else
+            git worktree add --orphan -b skill-dist "$work"
+          fi
+          find "$work" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R .skill-build/skill-dist/. "$work/"
+          cd "$work"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "配布物に変更なし(コミットしない)"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898783+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "megaminx-pll-qa ${RELEASE} (main ${GITHUB_SHA::7})"
+          git push origin HEAD:refs/heads/skill-dist

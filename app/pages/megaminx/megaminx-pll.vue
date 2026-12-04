@@ -193,6 +193,18 @@ onBeforeUnmount(() => {
         >スキルをダウンロード</a
       >（zip）して、Claudeアプリのスキルの設定からアップロードしてください。
     </p>
+    <!-- Claude Code 向け。skill-dist ブランチは deploy.yml の skill-dist ジョブが作る(scripts/build-pll-plugin.mjs) -->
+    <p v-if="en">
+      In Claude Code, you can also install it with <code>/plugin marketplace add roudai/roudainet#skill-dist</code> and
+      <code>/plugin install megaminx-pll@roudai</code>. It is updated along with this page; run
+      <code>/plugin marketplace update roudai</code> to get the latest version.
+    </p>
+    <p v-else>
+      Claude Codeでは、<code>/plugin marketplace add roudai/roudainet#skill-dist</code>と<code
+        >/plugin install megaminx-pll@roudai</code
+      >でも入れられます。このページを直すと一緒に新しくなり、<code>/plugin marketplace update roudai</code
+      >で更新できます。
+    </p>
 
     <!-- タブ。1 文字の段階(A、M、I など)が同じ幅になるよう、いちばん広い 1 文字(W)が収まる幅を下限にする -->
     <div

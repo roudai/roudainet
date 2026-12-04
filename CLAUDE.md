@@ -1,7 +1,7 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan:
-`specs/008-pll-skill-extras/plan.md`
+`specs/009-pll-skill-plugin/plan.md`
 <!-- SPECKIT END -->
 
 ## 言語ルール

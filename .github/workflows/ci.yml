@@ -35,6 +35,15 @@ jobs:
       - name: 出力を検証(CNAME、app-ads.txt、広告なし)
         run: pnpm verify
 
+      # Claude Code のプラグインの配布物(skill-dist ブランチの中身)を作って検証する。push は deploy.yml だけが行う(009)
+      - name: スキルのプラグインを作る
+        run: node scripts/build-pll-plugin.mjs
+
+      # Claude Code の版を固定し、検証の決まりが急に変わって配布が止まらないようにする。
+      # version を書かない方針なので、その警告は認める(--strict を付けない)
+      - name: スキルのプラグインを検証
+        run: npx -y @anthropic-ai/claude-code@2.1.336 plugin validate .skill-build/skill-dist
+
   # ワークフロー自体の誤りを、main へのマージ前に見つける(deploy.yml は本番でしか動かせないため)
   actionlint:
     runs-on: ubuntu-latest
