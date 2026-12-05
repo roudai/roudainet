@@ -31,10 +31,11 @@ for (let i = 0; i < args.length; i++) {
 }
 if (!seenArg === !stickersArg) fail('--seen か --stickers のどちらか 1 つを渡してください')
 
+// 色はカンマ(、)で区切ってあればカンマだけで分ける(light blue のような空白を含む色の名前のため)。無ければ空白で分ける
 const words = (s) =>
   s
     .trim()
-    .split(/[\s,、]+/)
+    .split(/[,、]/.test(s) ? /\s*[,、]\s*/ : /\s+/)
     .filter(Boolean)
 
 let stickers

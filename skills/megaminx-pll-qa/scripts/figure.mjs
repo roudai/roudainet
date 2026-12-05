@@ -73,7 +73,7 @@ if (mark !== undefined) {
   if (m.arrows) options.arrows = m.arrows
   if (lang === 'en') {
     notes.push(
-      `Article diagram ${mark}, label "${(m.labelEn ?? '').replace(/\n/g, ' ')}"${m.start ? ' (orientation after the leading AUF of the algorithm)' : ''}`,
+      `Article diagram ${mark}, label "${(m.labelEn ?? '').replace(/-\n/g, '-').replace(/\n/g, ' ')}"${m.start ? ' (orientation after the leading AUF of the algorithm)' : ''}`,
     )
   } else {
     notes.push(
@@ -93,7 +93,7 @@ if (mark !== undefined) {
       const hits = all.filter((f) => f.kind === kind && (!where || f.where.includes(where)) && !f.inBlock)
       if (!hits.length) {
         throw new Error(
-          `この向きの図に「${q}」はありません。ある特徴: ${[...new Set(all.map((f) => f.kind))].join('・') || 'なし'}`,
+          `この向きの図に「${q}」はありません(ブロックの中のペアは除く)。ある特徴: ${[...new Set(all.filter((f) => !f.inBlock).map((f) => f.kind))].join('・') || 'なし'}`,
         )
       }
       for (const f of hits) {

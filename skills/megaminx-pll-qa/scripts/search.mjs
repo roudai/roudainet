@@ -10,7 +10,7 @@
 import { PLL_CASES, colorsOf, features } from './lib.mjs'
 
 const args = process.argv.slice(2)
-const kind = args[0]
+let kind
 let where = '下(手前)'
 let group
 let limit
@@ -18,7 +18,7 @@ let only = false
 let anywhere = false
 let withBlock = false
 let count
-for (let i = 1; i < args.length; i++) {
+for (let i = 0; i < args.length; i++) {
   if (args[i] === '--where') where = args[++i]
   else if (args[i] === '--group') group = args[++i]
   else if (args[i] === '--limit') limit = Number(args[++i])
@@ -28,9 +28,13 @@ for (let i = 1; i < args.length; i++) {
   else if (args[i] === '--count') {
     count = Number(args[++i])
     anywhere = true
+  } else if (!args[i].startsWith('--') && kind === undefined) kind = args[i]
+  else {
+    console.error(`知らない引数です: ${args[i]}`)
+    process.exit(1)
   }
 }
-if (!kind || kind.startsWith('--')) {
+if (!kind) {
   console.error(
     '使い方: node search.mjs <特徴> [--where 位置] [--group G] [--limit n] [--only] [--anywhere] [--count n] [--with-block]',
   )

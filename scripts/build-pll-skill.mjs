@@ -113,6 +113,8 @@ const KINDS = [
   'ペア',
 ]
 const oneLine = (s) => s.replace(/\n/g, '')
+// 英語の注釈の改行は空白にする。行末のハイフン(Counter-\nclockwise)はそのままつなげる
+const oneLineEn = (s) => s.replace(/-\n/g, '-').replace(/\n/g, ' ')
 const fileOf = (label) => `${label.replaceAll('–', '-')}.md`
 const stageOf = new Map(pllStages.flatMap((st) => st.cases.map((c, i) => [c, { stage: st, index: i }])))
 const warnings = []
@@ -199,7 +201,7 @@ mkdirSync(join(dir, 'references', 'article'), { recursive: true })
           ? `node scripts/figure.mjs ${ex.pll}${ex.rotate ? ` --rotate ${ex.rotate}` : ''}${ex.show ? ` --show ${ex.show.join(',')}` : ''}`
           : ''
         lines.push(
-          `- Example: ${what}${ex.rotate ? ` (rotate ${ex.rotate})` : ''}${ex.show ? `, colored stickers [${ex.show.join(', ')}]` : ''}${label ? `, label "${oneLine(label)}"` : ''}${cmd ? `. Draw with \`${cmd}\`` : ''}`,
+          `- Example: ${what}${ex.rotate ? ` (rotate ${ex.rotate})` : ''}${ex.show ? `, colored stickers [${ex.show.join(', ')}]` : ''}${label ? `, label "${oneLineEn(label)}"` : ''}${cmd ? `. Draw with \`${cmd}\`` : ''}`,
         )
       })
       if (box.examples?.length) lines.push('')
@@ -344,7 +346,7 @@ for (const st of pllStages) {
         const shown = new Set(m.show)
         const inside = features(colorsOfAlg(caseForMark)).filter((f) => !f.inBlock && f.show.every((n) => shown.has(n)))
         lines.push(
-          `${i}. 注釈「${oneLine(m.label ?? '')}」${m.labelEn ? `(English label: "${oneLine(m.labelEn)}")` : ''}${m.start ? '(手順の先頭の AUF を回した後の向き)' : ''}。色を残すステッカー [${m.show.join(', ')}]` +
+          `${i}. 注釈「${oneLine(m.label ?? '')}」${m.labelEn ? `(English label: "${oneLineEn(m.labelEn)}")` : ''}${m.start ? '(手順の先頭の AUF を回した後の向き)' : ''}。色を残すステッカー [${m.show.join(', ')}]` +
             `${m.arrows ? `、矢印 ${JSON.stringify(m.arrows)}` : ''}。` +
             `図に収まる特徴(計算):${inside.map((f) => `${f.kind}(${f.where})`).join('、') || 'なし(色を見る図)'}。` +
             `描くなら \`node scripts/figure.mjs ${caseName} --mark ${i}\``,
