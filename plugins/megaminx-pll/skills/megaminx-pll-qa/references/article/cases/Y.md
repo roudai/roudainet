@@ -151,7 +151,7 @@ A Y pair and one fake pair. With the Y pair on the upper right, if there is a fa
 ### 記事の判断の図
 
 0. 注釈「Yペア」(English label: "Y pair")。色を残すステッカー [19, 20, 21, 24, 25, 11]。図に収まる特徴(計算):ペア(右下の面の左側)、Yペア(右上の頂点を挟む(右下の面の左側と右上の面の右側))、ペア(右上の面の右側)。描くなら `node scripts/figure.mjs Y2- --mark 0`
-1. 注釈「手前の偽ペア」(English label: "Frontfake pair")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs Y2- --mark 1`
+1. 注釈「手前の偽ペア」(English label: "Front fake pair")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs Y2- --mark 1`
 
 ### 計算:図の特徴
 
@@ -190,8 +190,8 @@ Three pairs in total: a Y pair and a pair consecutive with one of its pairs. Wit
 
 ### 記事の判断の図
 
-0. 注釈「続く2つのペア」(English label: "2 consecutivepairs")。色を残すステッカー [12, 13, 14, 15, 16, 17]。図に収まる特徴(計算):ペア(左上の面の右側)、ペア(左下の面の右側)、偽ヘッドライト(左下の面)。描くなら `node scripts/figure.mjs Y3+ --mark 0`
-1. 注釈「右上のペア」(English label: "Upper-rightpair")。色を残すステッカー [22, 23, 24]。図に収まる特徴(計算):ペア(右上の面の左側)。描くなら `node scripts/figure.mjs Y3+ --mark 1`
+0. 注釈「続く2つのペア」(English label: "2 consecutive pairs")。色を残すステッカー [12, 13, 14, 15, 16, 17]。図に収まる特徴(計算):ペア(左上の面の右側)、ペア(左下の面の右側)、偽ヘッドライト(左下の面)。描くなら `node scripts/figure.mjs Y3+ --mark 0`
+1. 注釈「右上のペア」(English label: "Upper-right pair")。色を残すステッカー [22, 23, 24]。図に収まる特徴(計算):ペア(右上の面の左側)。描くなら `node scripts/figure.mjs Y3+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -233,7 +233,7 @@ Three pairs in total: a Y pair and a pair consecutive with one of its pairs. Wit
 
 ### 記事の判断の図
 
-0. 注釈「続く2つのペア」(English label: "2 consecutivepairs")。色を残すステッカー [25, 11, 12, 13, 14, 15]。図に収まる特徴(計算):ペア(左上の面の左側)、偽ヘッドライト(左上の面)、ペア(左下の面の左側)。描くなら `node scripts/figure.mjs Y3- --mark 0`
+0. 注釈「続く2つのペア」(English label: "2 consecutive pairs")。色を残すステッカー [25, 11, 12, 13, 14, 15]。図に収まる特徴(計算):ペア(左上の面の左側)、偽ヘッドライト(左上の面)、ペア(左下の面の左側)。描くなら `node scripts/figure.mjs Y3- --mark 0`
 1. 注釈「手前のペア」(English label: "Front pair")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs Y3- --mark 1`
 
 ### 計算:図の特徴

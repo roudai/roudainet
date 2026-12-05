@@ -147,7 +147,7 @@ No bars, and nothing fake either. There are many ways to recognize it, but in th
 
 ### 記事の判断の図
 
-0. 注釈「同じ色の3枚」(English label: "3 stickers ofthe same color")。色を残すステッカー [14, 18, 22]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X4 --mark 0`
+0. 注釈「同じ色の3枚」(English label: "3 stickers of the same color")。色を残すステッカー [14, 18, 22]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X4 --mark 0`
 
 ### 計算:図の特徴
 
@@ -183,7 +183,7 @@ Two fake bars opposite each other, with a fake pair between them. With the fake 
 ### 記事の判断の図
 
 0. 注釈「偽バー2つ」(English label: "2 fake bars")。色を残すステッカー [13, 14, 15, 16, 17, 19, 20, 21, 22, 23]。図に収まる特徴(計算):偽バー(左下の面)、偽バー(右下の面)。描くなら `node scripts/figure.mjs X5+ --mark 0`
-1. 注釈「間の偽ペア」(English label: "Fake pairin between")。色を残すステッカー [25, 11, 12]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))。描くなら `node scripts/figure.mjs X5+ --mark 1`
+1. 注釈「間の偽ペア」(English label: "Fake pair in between")。色を残すステッカー [25, 11, 12]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))。描くなら `node scripts/figure.mjs X5+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -226,7 +226,7 @@ Two fake bars opposite each other, with a fake pair between them. With the fake 
 ### 記事の判断の図
 
 0. 注釈「偽バー2つ」(English label: "2 fake bars")。色を残すステッカー [13, 14, 15, 16, 17, 19, 20, 21, 22, 23]。図に収まる特徴(計算):偽バー(左下の面)、偽バー(右下の面)。描くなら `node scripts/figure.mjs X5- --mark 0`
-1. 注釈「間の偽ペア」(English label: "Fake pairin between")。色を残すステッカー [24, 25, 11]。図に収まる特徴(計算):偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs X5- --mark 1`
+1. 注釈「間の偽ペア」(English label: "Fake pair in between")。色を残すステッカー [24, 25, 11]。図に収まる特徴(計算):偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs X5- --mark 1`
 
 ### 計算:図の特徴
 
@@ -268,8 +268,8 @@ One fake bar and two fake pairs opposite each other. With the adjacent edge and 
 
 ### 記事の判断の図
 
-0. 注釈「偽バーと対面の偽ペア2つ」(English label: "Fake bar and2 oppositefake pairs")。色を残すステッカー [12, 13, 14, 16, 17, 18, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ヘッドライト(左下の面)、偽ペア(下(手前)の面の左側(左下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs X6+ --mark 0`
-1. 注釈「入らないエッジとコーナー」(English label: "Edge andcorner leftover")。色を残すステッカー [19, 20, 21]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X6+ --mark 1`
+0. 注釈「偽バーと対面の偽ペア2つ」(English label: "Fake bar and 2 opposite fake pairs")。色を残すステッカー [12, 13, 14, 16, 17, 18, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ヘッドライト(左下の面)、偽ペア(下(手前)の面の左側(左下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs X6+ --mark 0`
+1. 注釈「入らないエッジとコーナー」(English label: "Edge and corner left over")。色を残すステッカー [19, 20, 21]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X6+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -306,8 +306,8 @@ One fake bar and two fake pairs opposite each other. With the adjacent edge and 
 
 ### 記事の判断の図
 
-0. 注釈「偽バーと対面の偽ペア2つ」(English label: "Fake bar and2 oppositefake pairs")。色を残すステッカー [13, 14, 15, 24, 25, 11, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽ヘッドライト(左上の面)、偽ペア(左下の面の左側(左上の頂点))、偽バー(下(手前)の面)、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs X6- --mark 0`
-1. 注釈「入らないエッジとコーナー」(English label: "Edge andcorner leftover")。色を残すステッカー [21, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X6- --mark 1`
+0. 注釈「偽バーと対面の偽ペア2つ」(English label: "Fake bar and 2 opposite fake pairs")。色を残すステッカー [13, 14, 15, 24, 25, 11, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽ヘッドライト(左上の面)、偽ペア(左下の面の左側(左上の頂点))、偽バー(下(手前)の面)、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs X6- --mark 0`
+1. 注釈「入らないエッジとコーナー」(English label: "Edge and corner left over")。色を残すステッカー [21, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X6- --mark 1`
 
 ### 計算:図の特徴
 
@@ -345,8 +345,8 @@ No bars, and nothing fake either. From every angle, the corner to the upper left
 
 ### 記事の判断の図
 
-0. 注釈「揃っているエッジとコーナー」(English label: "Matching edgeand corner")。色を残すステッカー [18, 13, 14]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7+ --mark 0`
-1. 注釈「左上のエッジから見ても同じ」(English label: "Same from theupper-left edge")。色を残すステッカー [12, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7+ --mark 1`
+0. 注釈「揃っているエッジとコーナー」(English label: "Matching edge and corner")。色を残すステッカー [18, 13, 14]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7+ --mark 0`
+1. 注釈「左上のエッジから見ても同じ」(English label: "Same from the upper-left edge")。色を残すステッカー [12, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -385,8 +385,8 @@ No bars, and nothing fake either. From every angle, the corner to the upper righ
 
 ### 記事の判断の図
 
-0. 注釈「揃っているエッジとコーナー」(English label: "Matching edgeand corner")。色を残すステッカー [18, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7- --mark 0`
-1. 注釈「左上のエッジから見ても同じ」(English label: "Same from theupper-left edge")。色を残すステッカー [12, 16, 17]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7- --mark 1`
+0. 注釈「揃っているエッジとコーナー」(English label: "Matching edge and corner")。色を残すステッカー [18, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7- --mark 0`
+1. 注釈「左上のエッジから見ても同じ」(English label: "Same from the upper-left edge")。色を残すステッカー [12, 16, 17]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs X7- --mark 1`
 
 ### 計算:図の特徴
 

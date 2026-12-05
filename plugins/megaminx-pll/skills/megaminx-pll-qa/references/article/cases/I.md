@@ -27,7 +27,7 @@ The front pair is on the right. The two fake pairs are apart, with one edge and 
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs I1+ --mark 0`
-1. 注釈「離れた偽ペア2つ」(English label: "2 fake pairsapart")。色を残すステッカー [13, 14, 15, 22, 23, 24]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs I1+ --mark 1`
+1. 注釈「離れた偽ペア2つ」(English label: "2 fake pairs apart")。色を残すステッカー [13, 14, 15, 22, 23, 24]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs I1+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -66,7 +66,7 @@ The front pair is on the right. The inverse of I1+. The two fake pairs are adjac
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs I2+ --mark 0`
-1. 注釈「隣接した偽ペア2つ」(English label: "2 adjacentfake pairs")。色を残すステッカー [12, 13, 14, 24, 25, 11]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs I2+ --mark 1`
+1. 注釈「隣接した偽ペア2つ」(English label: "2 adjacent fake pairs")。色を残すステッカー [12, 13, 14, 24, 25, 11]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs I2+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -106,7 +106,7 @@ The front pair is on the left. The two fake pairs are apart, with one edge and o
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):ペア(下(手前)の面の左側)。描くなら `node scripts/figure.mjs I1- --mark 0`
-1. 注釈「離れた偽ペア2つ」(English label: "2 fake pairsapart")。色を残すステッカー [12, 13, 14, 21, 22, 23]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs I1- --mark 1`
+1. 注釈「離れた偽ペア2つ」(English label: "2 fake pairs apart")。色を残すステッカー [12, 13, 14, 21, 22, 23]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs I1- --mark 1`
 
 ### 計算:図の特徴
 
@@ -145,7 +145,7 @@ The front pair is on the left. The inverse of I1-. The two fake pairs are adjace
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):ペア(下(手前)の面の左側)。描くなら `node scripts/figure.mjs I2- --mark 0`
-1. 注釈「隣接した偽ペア2つ」(English label: "2 adjacentfake pairs")。色を残すステッカー [25, 11, 12, 22, 23, 24]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))、偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs I2- --mark 1`
+1. 注釈「隣接した偽ペア2つ」(English label: "2 adjacent fake pairs")。色を残すステッカー [25, 11, 12, 22, 23, 24]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))、偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs I2- --mark 1`
 
 ### 計算:図の特徴
 
@@ -185,7 +185,7 @@ The front pair is on the right. The two fake pairs are opposite each other.
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs I3+ --mark 0`
-1. 注釈「対面の偽ペア2つ」(English label: "2 oppositefake pairs")。色を残すステッカー [25, 11, 12, 21, 22, 23]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))、偽ペア(右下の面の右側(右上の頂点))、偽ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs I3+ --mark 1`
+1. 注釈「対面の偽ペア2つ」(English label: "2 opposite fake pairs")。色を残すステッカー [25, 11, 12, 21, 22, 23]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))、偽ペア(右下の面の右側(右上の頂点))、偽ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs I3+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -225,7 +225,7 @@ The front pair is on the left. The two fake pairs are opposite each other.
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):ペア(下(手前)の面の左側)。描くなら `node scripts/figure.mjs I3- --mark 0`
-1. 注釈「対面の偽ペア2つ」(English label: "2 oppositefake pairs")。色を残すステッカー [13, 14, 15, 24, 25, 11]。図に収まる特徴(計算):偽ヘッドライト(左上の面)、偽ペア(左下の面の左側(左上の頂点))、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs I3- --mark 1`
+1. 注釈「対面の偽ペア2つ」(English label: "2 opposite fake pairs")。色を残すステッカー [13, 14, 15, 24, 25, 11]。図に収まる特徴(計算):偽ヘッドライト(左上の面)、偽ペア(左下の面の左側(左上の頂点))、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs I3- --mark 1`
 
 ### 計算:図の特徴
 
@@ -265,7 +265,7 @@ The front pair is on the right. A fake pair and a fake bar are opposite each oth
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs I4+ --mark 0`
-1. 注釈「偽ペアと偽バー」(English label: "Fake pairand fake bar")。色を残すステッカー [13, 14, 15, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs I4+ --mark 1`
+1. 注釈「偽ペアと偽バー」(English label: "Fake pair and fake bar")。色を残すステッカー [13, 14, 15, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs I4+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -304,7 +304,7 @@ The front pair is on the right. A fake pair and a fake bar follow on from the pa
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs I5+ --mark 0`
-1. 注釈「ペアに連なる偽ペアと偽バー」(English label: "Fake pair andfake bar nextto the pair")。色を残すステッカー [25, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽バー(左上の面)、偽ペア(左下の面の右側(左下の頂点))、ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs I5+ --mark 1`
+1. 注釈「ペアに連なる偽ペアと偽バー」(English label: "Fake pair and fake bar next to the pair")。色を残すステッカー [25, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽バー(左上の面)、偽ペア(左下の面の右側(左下の頂点))、ペア(下(手前)の面の右側)。描くなら `node scripts/figure.mjs I5+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -343,7 +343,7 @@ The front pair is on the left. A fake pair and a fake bar are opposite each othe
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):ペア(下(手前)の面の左側)。描くなら `node scripts/figure.mjs I4- --mark 0`
-1. 注釈「偽ペアと偽バー」(English label: "Fake pairand fake bar")。色を残すステッカー [25, 11, 12, 13, 14, 21, 22, 23]。図に収まる特徴(計算):偽バー(左上の面)、偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs I4- --mark 1`
+1. 注釈「偽ペアと偽バー」(English label: "Fake pair and fake bar")。色を残すステッカー [25, 11, 12, 13, 14, 21, 22, 23]。図に収まる特徴(計算):偽バー(左上の面)、偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs I4- --mark 1`
 
 ### 計算:図の特徴
 
@@ -382,7 +382,7 @@ The front pair is on the left. A fake pair and a fake bar follow on from the pai
 ### 記事の判断の図
 
 0. 注釈「ペア」(English label: "Pair")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):ペア(下(手前)の面の左側)。描くなら `node scripts/figure.mjs I5- --mark 0`
-1. 注釈「ペアに連なる偽ペアと偽バー」(English label: "Fake pair andfake bar nextto the pair")。色を残すステッカー [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(下(手前)の面の左側)、偽ペア(右下の面の左側(右下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs I5- --mark 1`
+1. 注釈「ペアに連なる偽ペアと偽バー」(English label: "Fake pair and fake bar next to the pair")。色を残すステッカー [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(下(手前)の面の左側)、偽ペア(右下の面の左側(右下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs I5- --mark 1`
 
 ### 計算:図の特徴
 

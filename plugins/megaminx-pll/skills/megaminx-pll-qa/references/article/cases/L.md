@@ -62,7 +62,7 @@ Fake pairs in a Y-pair shape on the lower left.
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の左側(上の頂点))、ヘッドライト(右下の面)、偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs L2 --mark 0`
-1. 注釈「Yペアの形の偽ペア」(English label: "Fake pairs ina Y-pair shape")。色を残すステッカー [13, 14, 15, 18, 19, 20]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs L2 --mark 1`
+1. 注釈「Yペアの形の偽ペア」(English label: "Fake pairs in a Y-pair shape")。色を残すステッカー [13, 14, 15, 18, 19, 20]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs L2 --mark 1`
 
 ### 計算:図の特徴
 
@@ -102,7 +102,7 @@ A fake pair is adjacent to the right of the fake block. For recognition, it diff
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、ヘッドライト(右下の面)、偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs L3+ --mark 0`
-1. 注釈「偽ブロックと右隣の偽ペア」(English label: "Fake block andfake pair onits right")。色を残すステッカー [15, 16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):偽ペア(左下の面の右側(左下の頂点))、偽ブロック(左下の頂点(左下と下(手前)の面))、偽ペア(下(手前)の面の左側(左下の頂点))、偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs L3+ --mark 1`
+1. 注釈「偽ブロックと右隣の偽ペア」(English label: "Fake block and fake pair on its right")。色を残すステッカー [15, 16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):偽ペア(左下の面の右側(左下の頂点))、偽ブロック(左下の頂点(左下と下(手前)の面))、偽ペア(下(手前)の面の左側(左下の頂点))、偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs L3+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -144,7 +144,7 @@ A fake pair is adjacent to the left of the fake block. As with L3+, it differs f
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の右側(左上の頂点))、ヘッドライト(右下の面)。描くなら `node scripts/figure.mjs L3- --mark 0`
-1. 注釈「偽ブロックと左隣の偽ペア」(English label: "Fake block andfake pair onits left")。色を残すステッカー [12, 13, 14, 15, 16, 17, 18]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(左下の面の右側(左下の頂点))、偽ブロック(左下の頂点(左下と下(手前)の面))、偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs L3- --mark 1`
+1. 注釈「偽ブロックと左隣の偽ペア」(English label: "Fake block and fake pair on its left")。色を残すステッカー [12, 13, 14, 15, 16, 17, 18]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(左下の面の右側(左下の頂点))、偽ブロック(左下の頂点(左下と下(手前)の面))、偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs L3- --mark 1`
 
 ### 計算:図の特徴
 
@@ -186,7 +186,7 @@ Three fake pairs in a row in the wider gap between the headlights, with the edge
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の右側(左上の頂点))、ヘッドライト(右下の面)、偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs L4+ --mark 0`
-1. 注釈「広い方の偽ペア3つ」(English label: "3 fake pairs inthe wider gap")。色を残すステッカー [12, 13, 14, 15, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(左下の面の右側(左下の頂点))、偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs L4+ --mark 1`
+1. 注釈「広い方の偽ペア3つ」(English label: "3 fake pairs in the wider gap")。色を残すステッカー [12, 13, 14, 15, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(左下の面の右側(左下の頂点))、偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs L4+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -228,7 +228,7 @@ Three fake pairs in a row in the wider gap between the headlights, with the edge
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の左側(上の頂点))、ヘッドライト(右下の面)、偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs L4- --mark 0`
-1. 注釈「広い方の偽ペア3つ」(English label: "3 fake pairs inthe wider gap")。色を残すステッカー [13, 14, 15, 16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(下(手前)の面の左側(左下の頂点))、偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs L4- --mark 1`
+1. 注釈「広い方の偽ペア3つ」(English label: "3 fake pairs in the wider gap")。色を残すステッカー [13, 14, 15, 16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(下(手前)の面の左側(左下の頂点))、偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs L4- --mark 1`
 
 ### 計算:図の特徴
 
@@ -270,7 +270,7 @@ There is one fake pair not touching the headlights; with its corner at the lower
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、ヘッドライト(右下の面)、偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs L5+ --mark 0`
-1. 注釈「ヘッドライトと絡まない偽ペア」(English label: "Fake pair nottouching theheadlights")。色を残すステッカー [15, 16, 17]。図に収まる特徴(計算):偽ペア(左下の面の右側(左下の頂点))。描くなら `node scripts/figure.mjs L5+ --mark 1`
+1. 注釈「ヘッドライトと絡まない偽ペア」(English label: "Fake pair not touching the headlights")。色を残すステッカー [15, 16, 17]。図に収まる特徴(計算):偽ペア(左下の面の右側(左下の頂点))。描くなら `node scripts/figure.mjs L5+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -309,7 +309,7 @@ Fake pairs are adjacent in a mirrored J shape.
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、ヘッドライト(右下の面)。描くなら `node scripts/figure.mjs L6+ --mark 0`
-1. 注釈「逆Jの形の偽ペア」(English label: "Fake pairs in amirrored J shape")。色を残すステッカー [13, 14, 15, 16, 17, 18]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs L6+ --mark 1`
+1. 注釈「逆Jの形の偽ペア」(English label: "Fake pairs in a mirrored J shape")。色を残すステッカー [13, 14, 15, 16, 17, 18]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))、偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs L6+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -348,7 +348,7 @@ There is one fake pair not touching the headlights; with its corner at the lower
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の左側(上の頂点))、ヘッドライト(右下の面)。描くなら `node scripts/figure.mjs L5- --mark 0`
-1. 注釈「ヘッドライトと絡まない偽ペア」(English label: "Fake pair nottouching theheadlights")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs L5- --mark 1`
+1. 注釈「ヘッドライトと絡まない偽ペア」(English label: "Fake pair not touching the headlights")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs L5- --mark 1`
 
 ### 計算:図の特徴
 
@@ -387,7 +387,7 @@ Fake pairs are adjacent in a J shape.
 ### 記事の判断の図
 
 0. 注釈「ヘッドライト2つ」(English label: "2 headlights")。色を残すステッカー [25, 11, 12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):ヘッドライト(左上の面)、ヘッドライト(右下の面)。描くなら `node scripts/figure.mjs L6- --mark 0`
-1. 注釈「Jの形の偽ペア」(English label: "Fake pairs ina J shape")。色を残すステッカー [15, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽ペア(左下の面の右側(左下の頂点))、偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs L6- --mark 1`
+1. 注釈「Jの形の偽ペア」(English label: "Fake pairs in a J shape")。色を残すステッカー [15, 16, 17, 18, 19, 20]。図に収まる特徴(計算):偽ペア(左下の面の右側(左下の頂点))、偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs L6- --mark 1`
 
 ### 計算:図の特徴
 

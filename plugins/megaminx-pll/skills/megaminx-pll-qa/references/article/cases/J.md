@@ -68,7 +68,7 @@ There are two mirrored J blocks. This is also exactly the same algorithm as on 3
 
 ### 記事の判断の図
 
-0. 注釈「逆Jブロック」(English label: "MirroredJ block")。色を残すステッカー [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]。図に収まる特徴(計算):バー(左下の面)、逆Jブロック(左下の面のバーと、下(手前)の面へのブロック)、ブロック(左下の頂点(左下と下(手前)の面))、バー(右下の面)、逆Jブロック(右下の面のバーと、右上の面へのブロック)、ブロック(右上の頂点(右下と右上の面))。描くなら `node scripts/figure.mjs J1- --mark 0`
+0. 注釈「逆Jブロック」(English label: "Mirrored J block")。色を残すステッカー [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]。図に収まる特徴(計算):バー(左下の面)、逆Jブロック(左下の面のバーと、下(手前)の面へのブロック)、ブロック(左下の頂点(左下と下(手前)の面))、バー(右下の面)、逆Jブロック(右下の面のバーと、右上の面へのブロック)、ブロック(右上の頂点(右下と右上の面))。描くなら `node scripts/figure.mjs J1- --mark 0`
 
 ### 計算:図の特徴
 
@@ -192,7 +192,7 @@ Headlights are next to the pair side of the mirrored J block.
 
 ### 記事の判断の図
 
-0. 注釈「逆Jブロック」(English label: "MirroredJ block")。色を残すステッカー [16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):バー(下(手前)の面)、逆Jブロック(下(手前)の面のバーと、右下の面へのブロック)、ブロック(右下の頂点(下(手前)と右下の面))。描くなら `node scripts/figure.mjs J2- --mark 0`
+0. 注釈「逆Jブロック」(English label: "Mirrored J block")。色を残すステッカー [16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):バー(下(手前)の面)、逆Jブロック(下(手前)の面のバーと、右下の面へのブロック)、ブロック(右下の頂点(下(手前)と右下の面))。描くなら `node scripts/figure.mjs J2- --mark 0`
 1. 注釈「ヘッドライト」(English label: "Headlights")。色を残すステッカー [22, 23, 24, 25, 11]。図に収まる特徴(計算):ヘッドライト(右上の面)、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs J2- --mark 1`
 
 ### 計算:図の特徴
@@ -233,7 +233,7 @@ The inverse of J2-. Headlights are somewhere not touching the mirrored J block.
 
 ### 記事の判断の図
 
-0. 注釈「逆Jブロック」(English label: "MirroredJ block")。色を残すステッカー [16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):バー(下(手前)の面)、逆Jブロック(下(手前)の面のバーと、右下の面へのブロック)、ブロック(右下の頂点(下(手前)と右下の面))。描くなら `node scripts/figure.mjs J3- --mark 0`
+0. 注釈「逆Jブロック」(English label: "Mirrored J block")。色を残すステッカー [16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):バー(下(手前)の面)、逆Jブロック(下(手前)の面のバーと、右下の面へのブロック)、ブロック(右下の頂点(下(手前)と右下の面))。描くなら `node scripts/figure.mjs J3- --mark 0`
 1. 注釈「ヘッドライト」(English label: "Headlights")。色を残すステッカー [25, 11, 12, 13, 14]。図に収まる特徴(計算):ヘッドライト(左上の面)。描くなら `node scripts/figure.mjs J3- --mark 1`
 
 ### 計算:図の特徴

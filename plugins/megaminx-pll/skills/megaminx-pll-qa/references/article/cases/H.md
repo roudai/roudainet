@@ -117,7 +117,7 @@ No fake pairs, and the corner on the front-right side and the edge on the front-
 
 ### 記事の判断の図
 
-0. 注釈「違う色」(English label: "Differentcolors")。色を残すステッカー [15, 19, 20, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs H2+ --mark 0`
+0. 注釈「違う色」(English label: "Different colors")。色を残すステッカー [15, 19, 20, 22, 23]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs H2+ --mark 0`
 
 ### 計算:図の特徴
 

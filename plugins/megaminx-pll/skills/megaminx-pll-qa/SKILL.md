@@ -1,6 +1,6 @@
 ---
 name: megaminx-pll-qa
-description: Answers questions about Megaminx PLL (151 cases) based on the recognition guide on roudai.net and sticker calculations. メガミンクス(Megaminx)の PLL(151 ケース)についての質問に、roudai.net の記事「Megaminx PLL」の判断基準と、ステッカーの計算に基づいて正確に答えるスキル。ケースの判断(見分け方)、手順、覚える順、ペア・バー・ブロック・ヘッドライト・偽ペア・偽バー・偽ブロックなどの用語、どのピースがどこへ動くか、出る確率、ケースの図(SVG)、手元の色からのケースの判定、逆手順で揃うケース、手数を扱う。メガミンクスの PLL、ケース名(A1+、E1、H2-、F2–5、K1、X7+ など)、「判断」「見分け方」「PLL の手順」「偽ペア」「ヘッドライト」「Rブロック」「Yペア」が話に出たら、短い質問でも必ずこのスキルを使うこと。Also use this skill for any English question about Megaminx PLL: recognizing a case, telling two cases apart, algorithms, learning order, terms such as pair, bar, block, headlights, fake pair, fake bar, fake block, R block, Y pair, how pieces move, probabilities, or case diagrams, even when the question is short or only names a case like A1+ or K1-.
+description: Answers questions about Megaminx PLL (151 cases) based on the recognition guide on roudai.net and sticker calculations. メガミンクス(Megaminx)の PLL(151 ケース)についての質問に、roudai.net の記事「Megaminx PLL」の判断基準と、ステッカーの計算に基づいて正確に答えるスキル。ケースの判断(見分け方)、手順、覚える順、ペア・バー・ブロック・ヘッドライト・偽ペア・偽バー・偽ブロックなどの用語、どのピースがどこへ動くか、出る確率、ケースの図(SVG)、手元の色からのケースの判定、逆手順で揃うケース、手数を扱う。メガミンクスの PLL や、そのケース名(A1+、E1、H2-、F2–5、K1、X7+ など)が話に出たら、短い質問でも必ずこのスキルを使うこと。メガミンクスの話の中で「判断」「見分け方」「PLL の手順」「偽ペア」「ヘッドライト」「Rブロック」「Yペア」が出たときも使う。3x3x3 など、ほかのパズルの PLL には使わない。Also use this skill for any English question about Megaminx PLL: recognizing a case, telling two cases apart, algorithms, learning order, terms such as pair, bar, block, headlights, fake pair, fake bar, fake block, R block, Y pair, how pieces move, probabilities, or case diagrams, even when the question is short or only names a case like A1+ or K1-. Do not use it for PLL on other puzzles such as the 3x3x3.
 ---
 
 # メガミンクス PLL の質問に答える
@@ -73,13 +73,13 @@ description: Answers questions about Megaminx PLL (151 cases) based on the recog
 
 スキルのフォルダで `node scripts/<名前>.mjs` として動かす(Node.js が要る。megaminx-image は `scripts/vendor/` に同梱してあるので、インストールは要らない)。
 
-| スクリプト                     | 何をするか                                                                                                                                |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `features.mjs <ケース...>`     | 面ごとの 3 枚の色、頂点のコーナー、見つかった特徴とその位置。`--rotate n`(向きを変える)、`--group A`、`--alg "手順"`、`--brief`           |
-| `corners.mjs <ケース...>`      | AUF を打ち消したうえで、どのコーナー・エッジがどこへ動くかと、動かないピース。`--alg`、`--arrows`                                         |
-| `search.mjs <特徴> --anywhere` | その特徴があるケースを全部。`--count 2` でちょうど 2 個あるケースだけ。`--where 右下` で位置を絞る(全部の向きを探す)、`--group`、`--only` |
-| `figure.mjs <ケース>`          | ケースの図(SVG)。下の「図を作る」                                                                                                         |
-| `identify.mjs --seen "…"`      | 手元の色から、ケース・回し始める前の U・回し終わった後の U を当てる。下の「手元の色からケースを当てる」                                   |
+| スクリプト                     | 何をするか                                                                                                                                                                                                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `features.mjs <ケース...>`     | 面ごとの 3 枚の色、頂点のコーナー、見つかった特徴とその位置。`--rotate n`(向きを変える)、`--group A`、`--alg "手順"`、`--brief`                                                                                                                                                |
+| `corners.mjs <ケース...>`      | AUF を打ち消したうえで、どのコーナー・エッジがどこへ動くかと、動かないピース。`--alg`、`--arrows`                                                                                                                                                                              |
+| `search.mjs <特徴> --anywhere` | その特徴があるケースを全部(ケースの図の向き)。`--count 2` でちょうど 2 個あるケースだけ。`--anywhere` を付けないと、5 つの向きを全部探して、特徴が下(手前)の面に来る向きを出す(`--where 右下` でその位置を変える。既定で 10 件まで、`--limit n` で増やす)。`--group`、`--only` |
+| `figure.mjs <ケース>`          | ケースの図(SVG)。下の「図を作る」                                                                                                                                                                                                                                              |
+| `identify.mjs --seen "…"`      | 手元の色から、ケース・回し始める前の U・回し終わった後の U を当てる。下の「手元の色からケースを当てる」                                                                                                                                                                        |
 
 ケース名は大文字・小文字を区別しない。ケース名が分からず手順だけ分かるときは `--alg` を使う。
 
@@ -94,7 +94,7 @@ description: Answers questions about Megaminx PLL (151 cases) based on the recog
    各面は正面から見て左から右の 3 枚。各側面の色(上の列より下の色)も同じ順番で。
    伝えられた順番が分からない・足りないときは、この順番を示して聞き直す(順番を取り違えると、別のケースに当たることがある)
 2. `node scripts/identify.mjs --seen "手前の 3 色 / 右下の 3 色 / 右上の 3 色 / 左上の 3 色 / 左下の 3 色" --sides "手前 右下 右上 左上 左下"`。
-   色の名前は相手の言い方のままでよい(同じ色は同じ書き方にそろえる)。番号ごとに分かっているときは `--stickers "11=色,…,25=色"`
+   色の名前は相手の言い方のままでよい(同じ色は同じ書き方にそろえる)。light blue のような空白を含む色の名前があるときは、各面の色をカンマで区切る(`light blue, red, red / …`)。番号ごとに分かっているときは `--stickers "11=色,…,25=色"`
 3. 答えには、ケース名、回し始める前の U(回すと、手順を回し始める向きになる。手順の先頭に括弧の AUF があるケースは、それもまとめた 1 つの U なので、「先頭の (U) は回さずに本体から回す」と添える)、回し終わった後の U(側面の色があるとき)、受け取った順番を書き、
    そのケースの記事の判断基準と判断の図(`--mark`)を添える。今の見え方の図が要るときは、出力の `--rotate` で描く
 4. 判定の結果を、見分け方として説明しない(「この色の並びだから K2+」のような、記事に無い決め手を作らない)。見分け方は記事の判断基準で答える
@@ -130,6 +130,7 @@ description: Answers questions about Megaminx PLL (151 cases) based on the recog
 node scripts/figure.mjs A1+                        ケースの図(記事と同じ向き)
 node scripts/figure.mjs A1+ --rotate 2             上面を時計回りに 2 回回した向き
 node scripts/figure.mjs Y1+ --feature Yペア        その特徴だけに色を残す(--feature は何度でも。「偽ペア@右下」で位置を絞る)
+node scripts/figure.mjs A1+ --show 17,18,19        番号を指定して、そのステッカーだけに色を残す(番号は references/stickers.md)
 node scripts/figure.mjs A2+ --arrows corners       揃えるとピースが行く先の矢印(corners・edges・all)
 node scripts/figure.mjs S1+ --mark 1               記事の判断の図(cases の「記事の判断の図」の番号)
 node scripts/figure.mjs S1+ --mark 1 --lang en     同じ図。英語で答えるときは、英語の記事のラベル(English label)を使う
@@ -146,4 +147,4 @@ node scripts/figure.mjs --alg "R U R' ..."         手順で揃うケースの�
 ## 記事について
 
 記事は、roudai.net の運営者が自分の判断の仕方を書いたもの。覚える順は、さむぶろぐ「Megaminx PLL 全手順会議議事録」による。
-このスキルの版は 2026-12-04 (a40b47e)。記事の内容は、この日付の時点のもの。記事が更新されている可能性に触れられたら、記事のページを見るように案内する。
+このスキルの版は 2026-12-05 (a0a13ba)。記事の内容は、この日付の時点のもの。記事が更新されている可能性に触れられたら、記事のページを見るように案内する。

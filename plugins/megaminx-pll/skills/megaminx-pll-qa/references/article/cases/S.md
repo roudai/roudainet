@@ -27,7 +27,7 @@ No fake pairs at all. Both pairs have fake headlights in the pair colors. With t
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [15, 16, 17, 24, 25, 11]。図に収まる特徴(計算):ペア(左下の面の右側)、ペア(右上の面の右側)。描くなら `node scripts/figure.mjs S1+ --mark 0`
-1. 注釈「ペアの色の偽ヘッドライト」(English label: "Fake headlightsin pair colors")。色を残すステッカー [14, 16, 20, 25]。図に収まる特徴(計算):偽ヘッドライト(左上の面)、偽ヘッドライト(下(手前)の面)。描くなら `node scripts/figure.mjs S1+ --mark 1`
+1. 注釈「ペアの色の偽ヘッドライト」(English label: "Fake headlights in pair colors")。色を残すステッカー [14, 16, 20, 25]。図に収まる特徴(計算):偽ヘッドライト(左上の面)、偽ヘッドライト(下(手前)の面)。描くなら `node scripts/figure.mjs S1+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -68,7 +68,7 @@ No fake pairs at all. Both pairs have fake headlights in the pair colors. With t
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [25, 11, 12, 16, 17, 18]。図に収まる特徴(計算):ペア(左上の面の左側)、ペア(下(手前)の面の左側)。描くなら `node scripts/figure.mjs S1- --mark 0`
-1. 注釈「ペアの色の偽ヘッドライト」(English label: "Fake headlightsin pair colors")。色を残すステッカー [11, 13, 17, 22]。図に収まる特徴(計算):偽ヘッドライト(左下の面)、偽ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs S1- --mark 1`
+1. 注釈「ペアの色の偽ヘッドライト」(English label: "Fake headlights in pair colors")。色を残すステッカー [11, 13, 17, 22]。図に収まる特徴(計算):偽ヘッドライト(左下の面)、偽ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs S1- --mark 1`
 
 ### 計算:図の特徴
 
@@ -109,7 +109,7 @@ There is a fake pair only in the wider gap between the two pairs. With the corne
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [18, 19, 20, 24, 25, 11]。図に収まる特徴(計算):ペア(下(手前)の面の右側)、ペア(右上の面の右側)。描くなら `node scripts/figure.mjs S2+ --mark 0`
-1. 注釈「広い方の偽ペア」(English label: "Fake pair inthe wider gap")。色を残すステッカー [13, 14, 15]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))。描くなら `node scripts/figure.mjs S2+ --mark 1`
+1. 注釈「広い方の偽ペア」(English label: "Fake pair in the wider gap")。色を残すステッカー [13, 14, 15]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))。描くなら `node scripts/figure.mjs S2+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -148,7 +148,7 @@ There is a fake pair only in the wider gap between the two pairs. With the corne
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [16, 17, 18, 22, 23, 24]。図に収まる特徴(計算):ペア(下(手前)の面の左側)、ペア(右上の面の左側)。描くなら `node scripts/figure.mjs S2- --mark 0`
-1. 注釈「広い方の偽ペア」(English label: "Fake pair inthe wider gap")。色を残すステッカー [12, 13, 14]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))。描くなら `node scripts/figure.mjs S2- --mark 1`
+1. 注釈「広い方の偽ペア」(English label: "Fake pair in the wider gap")。色を残すステッカー [12, 13, 14]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))。描くなら `node scripts/figure.mjs S2- --mark 1`
 
 ### 計算:図の特徴
 
@@ -187,7 +187,7 @@ There is a fake pair only in the narrower gap between the two pairs. Bring that 
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [15, 16, 17, 21, 22, 23]。図に収まる特徴(計算):ペア(左下の面の右側)、ペア(右下の面の右側)。描くなら `node scripts/figure.mjs S3+ --mark 0`
-1. 注釈「狭い方の偽ペア」(English label: "Fake pair inthe narrower gap")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs S3+ --mark 1`
+1. 注釈「狭い方の偽ペア」(English label: "Fake pair in the narrower gap")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs S3+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -226,7 +226,7 @@ There is a fake pair only in the narrower gap between the two pairs. Bring that 
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [25, 11, 12, 19, 20, 21]。図に収まる特徴(計算):ペア(左上の面の左側)、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs S3- --mark 0`
-1. 注釈「狭い方の偽ペア」(English label: "Fake pair inthe narrower gap")。色を残すステッカー [22, 23, 24]。図に収まる特徴(計算):偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs S3- --mark 1`
+1. 注釈「狭い方の偽ペア」(English label: "Fake pair in the narrower gap")。色を残すステッカー [22, 23, 24]。図に収まる特徴(計算):偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs S3- --mark 1`
 
 ### 計算:図の特徴
 
@@ -265,7 +265,7 @@ No fake pairs at all, and no fake headlights in the pair colors as in S1+. F1- +
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [12, 13, 14, 21, 22, 23]。図に収まる特徴(計算):ペア(左上の面の右側)、ペア(右下の面の右側)。描くなら `node scripts/figure.mjs S4+ --mark 0`
-1. 注釈「S1と同じ場所(色が違う)」(English label: "Same place as S1(different colors)")。色を残すステッカー [11, 13, 17, 22]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs S4+ --mark 1`
+1. 注釈「S1と同じ場所(色が違う)」(English label: "Same place as S1 (different colors)")。色を残すステッカー [11, 13, 17, 22]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs S4+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -303,7 +303,7 @@ No fake pairs at all, and no fake headlights in the pair colors as in S1-. F1+ +
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [13, 14, 15, 19, 20, 21]。図に収まる特徴(計算):ペア(左下の面の左側)、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs S4- --mark 0`
-1. 注釈「S1と同じ場所(色が違う)」(English label: "Same place as S1(different colors)")。色を残すステッカー [14, 16, 20, 25]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs S4- --mark 1`
+1. 注釈「S1と同じ場所(色が違う)」(English label: "Same place as S1 (different colors)")。色を残すステッカー [14, 16, 20, 25]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs S4- --mark 1`
 
 ### 計算:図の特徴
 
@@ -462,7 +462,7 @@ The wider gap between the two pairs is a fake mirrored J block. Bring the corner
 ### 記事の判断の図
 
 0. 注釈「ペア2つ」(English label: "2 pairs")。色を残すステッカー [13, 14, 15, 19, 20, 21]。図に収まる特徴(計算):ペア(左下の面の左側)、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs S6- --mark 0`
-1. 注釈「偽逆Jブロック」(English label: "Fake mirroredJ block")。色を残すステッカー [22, 23, 24, 25, 11, 12]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))、偽バー(右上の面)、偽逆Jブロック(右上の面の偽バーと、左上の面への偽ブロック)、偽ブロック(上の頂点(右上と左上の面))。描くなら `node scripts/figure.mjs S6- --mark 1`
+1. 注釈「偽逆Jブロック」(English label: "Fake mirrored J block")。色を残すステッカー [22, 23, 24, 25, 11, 12]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))、偽バー(右上の面)、偽逆Jブロック(右上の面の偽バーと、左上の面への偽ブロック)、偽ブロック(上の頂点(右上と左上の面))。描くなら `node scripts/figure.mjs S6- --mark 1`
 
 ### 計算:図の特徴
 

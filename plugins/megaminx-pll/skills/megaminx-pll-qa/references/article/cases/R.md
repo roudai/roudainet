@@ -26,8 +26,8 @@ A left R block, with a pair and headlights apart. There is a fake pair in the R 
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [21, 22, 23, 25, 11, 12, 13, 14]。図に収まる特徴(計算):ヘッドライト(左上の面)、ペア(右下の面の右側)。描くなら `node scripts/figure.mjs R1+ --mark 0`
-1. 注釈「Rブロックの偽ペア」(English label: "Fake pair inthe R block")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs R1+ --mark 1`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [21, 22, 23, 25, 11, 12, 13, 14]。図に収まる特徴(計算):ヘッドライト(左上の面)、ペア(右下の面の右側)。描くなら `node scripts/figure.mjs R1+ --mark 0`
+1. 注釈「Rブロックの偽ペア」(English label: "Fake pair in the R block")。色を残すステッカー [18, 19, 20]。図に収まる特徴(計算):偽ペア(下(手前)の面の右側(右下の頂点))。描くなら `node scripts/figure.mjs R1+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -68,7 +68,7 @@ A left R block, with a pair and headlights apart. There is no fake pair in the R
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [21, 22, 23, 25, 11, 12, 13, 14]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の左側(上の頂点))、ペア(右下の面の右側)。描くなら `node scripts/figure.mjs R3+ --mark 0`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [21, 22, 23, 25, 11, 12, 13, 14]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の左側(上の頂点))、ペア(右下の面の右側)。描くなら `node scripts/figure.mjs R3+ --mark 0`
 1. 注釈「左Rブロック」(English label: "Left R block")。色を残すステッカー [15, 16, 17, 18, 19, 20]。図に収まる特徴(計算):ペア(左下の面の右側)、ヘッドライト(下(手前)の面)、左Rブロック(下(手前)の面のヘッドライトと、左下の面のペア)。描くなら `node scripts/figure.mjs R3+ --mark 1`
 
 ### 計算:図の特徴
@@ -108,7 +108,7 @@ The inverse of R1+. A left R block, with a pair and headlights adjacent. There a
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [12, 13, 14, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左上の面の右側)、ヘッドライト(右上の面)、偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs R2+ --mark 0`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [12, 13, 14, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左上の面の右側)、ヘッドライト(右上の面)、偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs R2+ --mark 0`
 1. 注釈「偽ペア2つ」(English label: "2 fake pairs")。色を残すステッカー [19, 20, 21, 22, 23, 24]。図に収まる特徴(計算):偽ペア(右下の面の左側(右下の頂点))、偽ペア(右上の面の左側(右上の頂点))。描くなら `node scripts/figure.mjs R2+ --mark 1`
 
 ### 計算:図の特徴
@@ -150,7 +150,7 @@ The inverse of R3+. A left R block, with a pair and headlights adjacent. There i
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [12, 13, 14, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左上の面の右側)、ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs R4+ --mark 0`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [12, 13, 14, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左上の面の右側)、ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs R4+ --mark 0`
 1. 注釈「偽ペア」(English label: "Fake pair")。色を残すステッカー [21, 22, 23]。図に収まる特徴(計算):偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs R4+ --mark 1`
 
 ### 計算:図の特徴
@@ -191,8 +191,8 @@ A right R block, with a pair and headlights apart. There is a fake pair in the R
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [13, 14, 15, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左下の面の左側)、ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs R1- --mark 0`
-1. 注釈「Rブロックの偽ペア」(English label: "Fake pair inthe R block")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs R1- --mark 1`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [13, 14, 15, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左下の面の左側)、ヘッドライト(右上の面)。描くなら `node scripts/figure.mjs R1- --mark 0`
+1. 注釈「Rブロックの偽ペア」(English label: "Fake pair in the R block")。色を残すステッカー [16, 17, 18]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))。描くなら `node scripts/figure.mjs R1- --mark 1`
 
 ### 計算:図の特徴
 
@@ -232,7 +232,7 @@ A right R block, with a pair and headlights apart. There is no fake pair in the 
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [13, 14, 15, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左下の面の左側)、ヘッドライト(右上の面)、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs R3- --mark 0`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [13, 14, 15, 22, 23, 24, 25, 11]。図に収まる特徴(計算):ペア(左下の面の左側)、ヘッドライト(右上の面)、偽ペア(右上の面の右側(上の頂点))。描くなら `node scripts/figure.mjs R3- --mark 0`
 1. 注釈「右Rブロック」(English label: "Right R block")。色を残すステッカー [16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):ヘッドライト(下(手前)の面)、右Rブロック(下(手前)の面のヘッドライトと、右下の面のペア)、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs R3- --mark 1`
 
 ### 計算:図の特徴
@@ -273,7 +273,7 @@ The inverse of R1-. A right R block, with a pair and headlights adjacent. There 
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [25, 11, 12, 13, 14, 22, 23, 24]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の右側(左上の頂点))、ペア(右上の面の左側)。描くなら `node scripts/figure.mjs R2- --mark 0`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [25, 11, 12, 13, 14, 22, 23, 24]。図に収まる特徴(計算):ヘッドライト(左上の面)、偽ペア(左上の面の右側(左上の頂点))、ペア(右上の面の左側)。描くなら `node scripts/figure.mjs R2- --mark 0`
 1. 注釈「偽ペア2つ」(English label: "2 fake pairs")。色を残すステッカー [12, 13, 14, 15, 16, 17]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽ペア(左下の面の右側(左下の頂点))。描くなら `node scripts/figure.mjs R2- --mark 1`
 
 ### 計算:図の特徴
@@ -315,7 +315,7 @@ The inverse of R3-. A right R block, with a pair and headlights adjacent. There 
 
 ### 記事の判断の図
 
-0. 注釈「ペアとヘッドライト」(English label: "Pair andheadlights")。色を残すステッカー [25, 11, 12, 13, 14, 22, 23, 24]。図に収まる特徴(計算):ヘッドライト(左上の面)、ペア(右上の面の左側)。描くなら `node scripts/figure.mjs R4- --mark 0`
+0. 注釈「ペアとヘッドライト」(English label: "Pair and headlights")。色を残すステッカー [25, 11, 12, 13, 14, 22, 23, 24]。図に収まる特徴(計算):ヘッドライト(左上の面)、ペア(右上の面の左側)。描くなら `node scripts/figure.mjs R4- --mark 0`
 1. 注釈「偽ペア」(English label: "Fake pair")。色を残すステッカー [13, 14, 15]。図に収まる特徴(計算):偽ペア(左下の面の左側(左上の頂点))。描くなら `node scripts/figure.mjs R4- --mark 1`
 
 ### 計算:図の特徴

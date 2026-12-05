@@ -156,7 +156,7 @@ The side with the fake pair is on the upper left. Seen from the front left, the 
 ### 記事の判断の図
 
 0. 注釈「偽ペア」(English label: "Fake pair")。色を残すステッカー [25, 11, 12]。図に収まる特徴(計算):偽ペア(左上の面の左側(上の頂点))。描くなら `node scripts/figure.mjs A2- --mark 0`
-1. 注釈「違う色」(English label: "Differentcolors")。色を残すステッカー [13, 14, 19, 20]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs A2- --mark 1`
+1. 注釈「違う色」(English label: "Different colors")。色を残すステッカー [13, 14, 19, 20]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs A2- --mark 1`
 
 ### 計算:図の特徴
 

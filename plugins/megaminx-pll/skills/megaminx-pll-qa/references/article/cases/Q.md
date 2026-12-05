@@ -27,7 +27,7 @@ First match the corner colors; if turning U from there solves two edges, put tho
 
 ### 記事の判断の図
 
-0. 注釈「開始の向き」(English label: "Startingorientation")(手順の先頭の AUF を回した後の向き)。色を残すステッカー [15, 18]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs Q1+ --mark 0`
+0. 注釈「開始の向き」(English label: "Starting orientation")(手順の先頭の AUF を回した後の向き)。色を残すステッカー [15, 18]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs Q1+ --mark 0`
 
 ### 計算:図の特徴
 
@@ -69,7 +69,7 @@ Match the corner colors as in Q1+; if turning U solves only one edge, put that e
 
 ### 記事の判断の図
 
-0. 注釈「開始の向き」(English label: "Startingorientation")(手順の先頭の AUF を回した後の向き)。色を残すステッカー [21]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs Q1- --mark 0`
+0. 注釈「開始の向き」(English label: "Starting orientation")(手順の先頭の AUF を回した後の向き)。色を残すステッカー [21]。図に収まる特徴(計算):なし(色を見る図)。描くなら `node scripts/figure.mjs Q1- --mark 0`
 
 ### 計算:図の特徴
 
@@ -110,8 +110,8 @@ If all corners are solved and there is a U turn where two edges one apart are so
 
 ### 記事の判断の図
 
-0. 注釈「エッジの間」(English label: "Betweenthe edges")。色を残すステッカー [18, 24, 19, 20, 21]。図に収まる特徴(計算):偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs Q2+ --mark 0`
-1. 注釈「エッジを含む」(English label: "Includingthe edges")。色を残すステッカー [15, 19, 20, 21]。図に収まる特徴(計算):偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs Q2+ --mark 1`
+0. 注釈「エッジの間」(English label: "Between the edges")。色を残すステッカー [18, 24, 19, 20, 21]。図に収まる特徴(計算):偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs Q2+ --mark 0`
+1. 注釈「エッジを含む」(English label: "Including the edges")。色を残すステッカー [15, 19, 20, 21]。図に収まる特徴(計算):偽ペア(右下の面の左側(右下の頂点))。描くなら `node scripts/figure.mjs Q2+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -151,8 +151,8 @@ As in Q2+, solve two edges one apart, and start with the fake pair on the side b
 
 ### 記事の判断の図
 
-0. 注釈「エッジの間」(English label: "Betweenthe edges")。色を残すステッカー [18, 24, 21, 22, 23]。図に収まる特徴(計算):偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs Q2- --mark 0`
-1. 注釈「エッジを含む」(English label: "Includingthe edges")。色を残すステッカー [12, 21, 22, 23]。図に収まる特徴(計算):偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs Q2- --mark 1`
+0. 注釈「エッジの間」(English label: "Between the edges")。色を残すステッカー [18, 24, 21, 22, 23]。図に収まる特徴(計算):偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs Q2- --mark 0`
+1. 注釈「エッジを含む」(English label: "Including the edges")。色を残すステッカー [12, 21, 22, 23]。図に収まる特徴(計算):偽ペア(右下の面の右側(右上の頂点))。描くなら `node scripts/figure.mjs Q2- --mark 1`
 
 ### 計算:図の特徴
 

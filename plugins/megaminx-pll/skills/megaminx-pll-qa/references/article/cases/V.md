@@ -27,7 +27,7 @@ A pair is adjacent to the left of the block. The other pieces form a fake pair a
 ### 記事の判断の図
 
 0. 注釈「ブロックとペア」(English label: "Block and pair")。色を残すステッカー [12, 13, 14, 15, 16, 17, 18]。図に収まる特徴(計算):ペア(左上の面の右側)、ブロック(左下の頂点(左下と下(手前)の面))。描くなら `node scripts/figure.mjs V1+ --mark 0`
-1. 注釈「偽ペアと偽バー」(English label: "Fake pairand fake bar")。色を残すステッカー [19, 20, 21, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(右下の面の左側(右下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs V1+ --mark 1`
+1. 注釈「偽ペアと偽バー」(English label: "Fake pair and fake bar")。色を残すステッカー [19, 20, 21, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(右下の面の左側(右下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs V1+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -68,7 +68,7 @@ A pair is adjacent to the right of the block. The other pieces form a fake pair 
 ### 記事の判断の図
 
 0. 注釈「ブロックとペア」(English label: "Block and pair")。色を残すステッカー [15, 16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):ブロック(左下の頂点(左下と下(手前)の面))、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs V1- --mark 0`
-1. 注釈「偽ペアと偽バー」(English label: "Fake pairand fake bar")。色を残すステッカー [22, 23, 24, 25, 11, 12, 13, 14]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs V1- --mark 1`
+1. 注釈「偽ペアと偽バー」(English label: "Fake pair and fake bar")。色を残すステッカー [22, 23, 24, 25, 11, 12, 13, 14]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs V1- --mark 1`
 
 ### 計算:図の特徴
 
@@ -191,7 +191,7 @@ A pair is to the left of the block with a fake pair in between. The rest also fo
 ### 記事の判断の図
 
 0. 注釈「ブロックとペア」(English label: "Block and pair")。色を残すステッカー [24, 25, 11, 15, 16, 17, 18]。図に収まる特徴(計算):ブロック(左下の頂点(左下と下(手前)の面))、ペア(右上の面の右側)。描くなら `node scripts/figure.mjs V2+ --mark 0`
-1. 注釈「偽ペアと偽バー」(English label: "Fake pairand fake bar")。色を残すステッカー [12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽バー(右下の面)。描くなら `node scripts/figure.mjs V2+ --mark 1`
+1. 注釈「偽ペアと偽バー」(English label: "Fake pair and fake bar")。色を残すステッカー [12, 13, 14, 19, 20, 21, 22, 23]。図に収まる特徴(計算):偽ペア(左上の面の右側(左上の頂点))、偽バー(右下の面)。描くなら `node scripts/figure.mjs V2+ --mark 1`
 
 ### 計算:図の特徴
 
@@ -232,7 +232,7 @@ A pair is to the right of the block with a fake pair in between. The rest also f
 ### 記事の判断の図
 
 0. 注釈「ブロックとペア」(English label: "Block and pair")。色を残すステッカー [12, 13, 14, 15, 19, 20, 21]。図に収まる特徴(計算):ブロック(左上の頂点(左上と左下の面))、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs V2- --mark 0`
-1. 注釈「偽ペアと偽バー」(English label: "Fake pairand fake bar")。色を残すステッカー [16, 17, 18, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs V2- --mark 1`
+1. 注釈「偽ペアと偽バー」(English label: "Fake pair and fake bar")。色を残すステッカー [16, 17, 18, 22, 23, 24, 25, 11]。図に収まる特徴(計算):偽ペア(下(手前)の面の左側(左下の頂点))、偽バー(右上の面)。描くなら `node scripts/figure.mjs V2- --mark 1`
 
 ### 計算:図の特徴
 

@@ -26,7 +26,7 @@ On each face, the edge forms a pair with the right corner. If only one pair is s
 
 ### 記事の判断の図
 
-0. 注釈「開始の向き」(English label: "Startingorientation")。色を残すステッカー [15, 16, 17]。図に収まる特徴(計算):ペア(左下の面の右側)。描くなら `node scripts/figure.mjs N1+ --mark 0`
+0. 注釈「開始の向き」(English label: "Starting orientation")。色を残すステッカー [15, 16, 17]。図に収まる特徴(計算):ペア(左下の面の右側)。描くなら `node scripts/figure.mjs N1+ --mark 0`
 
 ### 計算:図の特徴
 
@@ -66,7 +66,7 @@ On each face, the edge forms a pair with the left corner. If only one pair is so
 
 ### 記事の判断の図
 
-0. 注釈「開始の向き」(English label: "Startingorientation")。色を残すステッカー [19, 20, 21]。図に収まる特徴(計算):ペア(右下の面の左側)。描くなら `node scripts/figure.mjs N1- --mark 0`
+0. 注釈「開始の向き」(English label: "Starting orientation")。色を残すステッカー [19, 20, 21]。図に収まる特徴(計算):ペア(右下の面の左側)。描くなら `node scripts/figure.mjs N1- --mark 0`
 
 ### 計算:図の特徴
 

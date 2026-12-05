@@ -66,7 +66,7 @@ There are two headlights, and one of them is made of two pairs. With the two hea
 
 ### 記事の判断の図
 
-0. 注釈「ペアでできたヘッドライト」(English label: "Headlightsmade of pairs")。色を残すステッカー [15, 16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):ペア(左下の面の右側)、ヘッドライト(下(手前)の面)、左Rブロック(下(手前)の面のヘッドライトと、左下の面のペア)、右Rブロック(下(手前)の面のヘッドライトと、右下の面のペア)、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs T2+ --mark 0`
+0. 注釈「ペアでできたヘッドライト」(English label: "Headlights made of pairs")。色を残すステッカー [15, 16, 17, 18, 19, 20, 21]。図に収まる特徴(計算):ペア(左下の面の右側)、ヘッドライト(下(手前)の面)、左Rブロック(下(手前)の面のヘッドライトと、左下の面のペア)、右Rブロック(下(手前)の面のヘッドライトと、右下の面のペア)、ペア(右下の面の左側)。描くなら `node scripts/figure.mjs T2+ --mark 0`
 1. 注釈「ヘッドライト」(English label: "Headlights")。色を残すステッカー [25, 11, 12, 13, 14]。図に収まる特徴(計算):ヘッドライト(左上の面)。描くなら `node scripts/figure.mjs T2+ --mark 1`
 
 ### 計算:図の特徴
@@ -107,7 +107,7 @@ The inverse of T2+. With the headlights placed as in T2+, the headlights not mad
 
 ### 記事の判断の図
 
-0. 注釈「ペアでできたヘッドライト」(English label: "Headlightsmade of pairs")。色を残すステッカー [24, 25, 11, 12, 13, 14, 15]。図に収まる特徴(計算):ヘッドライト(左上の面)、左Rブロック(左上の面のヘッドライトと、右上の面のペア)、右Rブロック(左上の面のヘッドライトと、左下の面のペア)、ペア(左下の面の左側)、ペア(右上の面の右側)。描くなら `node scripts/figure.mjs T2- --mark 0`
+0. 注釈「ペアでできたヘッドライト」(English label: "Headlights made of pairs")。色を残すステッカー [24, 25, 11, 12, 13, 14, 15]。図に収まる特徴(計算):ヘッドライト(左上の面)、左Rブロック(左上の面のヘッドライトと、右上の面のペア)、右Rブロック(左上の面のヘッドライトと、左下の面のペア)、ペア(左下の面の左側)、ペア(右上の面の右側)。描くなら `node scripts/figure.mjs T2- --mark 0`
 1. 注釈「ヘッドライト」(English label: "Headlights")。色を残すステッカー [16, 17, 18, 19, 20]。図に収まる特徴(計算):ヘッドライト(下(手前)の面)。描くなら `node scripts/figure.mjs T2- --mark 1`
 
 ### 計算:図の特徴
