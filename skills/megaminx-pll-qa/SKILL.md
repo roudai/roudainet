@@ -1,6 +1,6 @@
 ---
 name: megaminx-pll-qa
-description: Answers questions about Megaminx PLL (151 cases) based on the recognition guide on roudai.net and sticker calculations. メガミンクス(Megaminx)の PLL(151 ケース)についての質問に、roudai.net の記事「Megaminx PLL」の判断基準と、ステッカーの計算に基づいて正確に答えるスキル。ケースの判断(見分け方)、手順、覚える順、ペア・バー・ブロック・ヘッドライト・偽ペア・偽バー・偽ブロックなどの用語、どのピースがどこへ動くか、出る確率、ケースの図(SVG)、手元の色からのケースの判定、逆手順で揃うケース、手数を扱う。メガミンクスの PLL、ケース名(A1+、E1、H2-、F2–5、K1、X7+ など)、「判断」「見分け方」「PLL の手順」「偽ペア」「ヘッドライト」「Rブロック」「Yペア」が話に出たら、短い質問でも必ずこのスキルを使うこと。Also use this skill for any English question about Megaminx PLL: recognizing a case, telling two cases apart, algorithms, learning order, terms such as pair, bar, block, headlights, fake pair, fake bar, fake block, R block, Y pair, how pieces move, probabilities, or case diagrams, even when the question is short or only names a case like A1+ or K1-.
+description: Answers questions about Megaminx PLL (151 cases) based on the recognition guide on roudai.net and sticker calculations. メガミンクス(Megaminx)の PLL(151 ケース)についての質問に、roudai.net の記事「Megaminx PLL」の判断基準と、ステッカーの計算に基づいて正確に答えるスキル。ケースの判断(見分け方)、手順、覚える順、ペア・バー・ブロック・ヘッドライト・偽ペア・偽バー・偽ブロックなどの用語、どのピースがどこへ動くか、出る確率、ケースの図(SVG)、手元の色からのケースの判定、逆手順で揃うケース、手数を扱う。メガミンクスの PLL や、そのケース名(A1+、E1、H2-、F2–5、K1、X7+ など)が話に出たら、短い質問でも必ずこのスキルを使うこと。メガミンクスの話の中で「判断」「見分け方」「PLL の手順」「偽ペア」「ヘッドライト」「Rブロック」「Yペア」が出たときも使う。3x3x3 など、ほかのパズルの PLL には使わない。Also use this skill for any English question about Megaminx PLL: recognizing a case, telling two cases apart, algorithms, learning order, terms such as pair, bar, block, headlights, fake pair, fake bar, fake block, R block, Y pair, how pieces move, probabilities, or case diagrams, even when the question is short or only names a case like A1+ or K1-. Do not use it for PLL on other puzzles such as the 3x3x3.
 ---
 
 # メガミンクス PLL の質問に答える
@@ -130,6 +130,7 @@ description: Answers questions about Megaminx PLL (151 cases) based on the recog
 node scripts/figure.mjs A1+                        ケースの図(記事と同じ向き)
 node scripts/figure.mjs A1+ --rotate 2             上面を時計回りに 2 回回した向き
 node scripts/figure.mjs Y1+ --feature Yペア        その特徴だけに色を残す(--feature は何度でも。「偽ペア@右下」で位置を絞る)
+node scripts/figure.mjs A1+ --show 17,18,19        番号を指定して、そのステッカーだけに色を残す(番号は references/stickers.md)
 node scripts/figure.mjs A2+ --arrows corners       揃えるとピースが行く先の矢印(corners・edges・all)
 node scripts/figure.mjs S1+ --mark 1               記事の判断の図(cases の「記事の判断の図」の番号)
 node scripts/figure.mjs S1+ --mark 1 --lang en     同じ図。英語で答えるときは、英語の記事のラベル(English label)を使う
